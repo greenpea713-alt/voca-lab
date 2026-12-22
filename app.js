@@ -163,7 +163,7 @@ function renderCard() {
   const row = (label, v) => v ? `<p><strong>${label}</strong> ${esc(v)}</p>` : '';
   $('card-reader').innerHTML = `<div class="quiz-main"><span class="chip">WEEK ${c.week}</span><div class="word">${esc(c.w)}</div>
 <button class="btn alt" data-act="say">🔊 발음 듣기</button>
-${reveal ? `<div class="detail"><p><strong>발음</strong> ${esc(c.pron)} · ${esc(c.pos)}</p>${row('뜻', c.meaning)}${c.ex ? `<p>${esc(c.ex)}</p>` : ''}${c.ko ? `<p class="muted">${esc(c.ko)}</p>` : ''}${row('동의어', (c.syn || []).join(', '))}${row('자주 쓰는 표현', c.combo)}${row('어원', c.etym)}</div>`
+${reveal ? `<div class="detail"><p><strong>발음</strong> ${esc(c.pron)}${c.pos ? ' · ' + esc(c.pos) : ''}</p>${row('뜻', c.meaning)}${c.ex ? `<p>${esc(c.ex)}</p>` : ''}${c.ko ? `<p class="muted">${esc(c.ko)}</p>` : ''}${row('동의어', (c.syn || []).join(', '))}${row('자주 쓰는 표현', c.combo)}${row('어원', c.etym)}</div>`
  : '<p class="muted">뜻과 예문을 떠올려 봐.</p>'}
 <div class="cardnav first"><button class="btn alt" data-act="again">다시 보기</button><button class="btn" data-act="ok">✓ 외웠어요</button></div>
 <div class="cardnav"><button class="btn alt" data-act="prev">← 이전</button>${reveal ? '' : '<button class="btn" data-act="reveal">해설 보기</button>'}<button class="btn alt" data-act="next">다음 →</button></div></div>`;
@@ -210,7 +210,7 @@ function renderTest() {
   $('test-reader').innerHTML = `<div class="quiz-main"><div class="tiny">${qi + 1}/${quiz.length}문항 · 현재 정답 ${correct}개</div>
 <div class="progress"><div style="width:${Math.round(qi / quiz.length * 100)}%"></div></div>
 ${dir === 'ko'
-  ? `<div class="word">${esc(D.cards[quiz[qi]].w)}</div><div class="tiny">${esc(D.cards[quiz[qi]].pos)} · <button class="btn alt" data-act="sayq">🔊</button></div>
+  ? `<div class="word">${esc(D.cards[quiz[qi]].w)}</div><div class="tiny">${D.cards[quiz[qi]].pos ? esc(D.cards[quiz[qi]].pos) + ' · ' : ''}<button class="btn alt" data-act="sayq">🔊</button></div>
 <input class="field" id="answer" placeholder="한국어 뜻을 입력하세요" autocomplete="off" spellcheck="false">`
   : `<h2 style="margin:26px 0">${esc(D.cards[quiz[qi]].meaning)}</h2>
 <input class="field" id="answer" placeholder="영어 단어를 입력하세요" autocomplete="off" autocapitalize="off" spellcheck="false">`}
@@ -342,7 +342,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id
   catch { $('card-reader').innerHTML = '<div class="panel">단어 파일(words.json)을 불러오지 못했어. 새로고침해 봐.</div>'; return; }
   D.byWord = new Map(D.cards.map((c, i) => [c.w.toLowerCase(), i]));
   D.byNorm = new Map(D.cards.map((c, i) => [norm(c.w), i]));
-  const opts = '<option value="0">전체 13주</option>' + D.weeks.map((w, i) => `<option value="${i + 1}">${i + 1}주 · ${esc(w)}</option>`).join('');
+  const opts = `<option value="0">전체 ${D.weeks.length}주</option>` + D.weeks.map((w, i) => `<option value="${i + 1}">${i + 1}주 · ${esc(w)}</option>`).join('');
   $('week').innerHTML = $('test-week').innerHTML = opts;
   $('week').value = $('test-week').value = '1';
   $('week').onchange = $('card-mode').onchange = resetCards;
