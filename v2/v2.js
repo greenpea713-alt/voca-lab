@@ -9,7 +9,7 @@ const LS = 'voca-v2';
 const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(LS + k)) ?? d; } catch { return d; } };
 const lsSet = (k, v) => { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch {} };
 let known = new Set(), wrong = new Set(), tests = [], stamp = 0;
-let sents = [], memos = [], scripts = [];
+let sents = [], memos = [], scripts = [], usages = [];
 let db = null, uid = null, sample = null;
 const P = () => 'data/users/' + uid;
 const syncMsg = t => { $('sync').textContent = t; };
@@ -17,7 +17,7 @@ const syncMsg = t => { $('sync').textContent = t; };
 function loadLocal() {
   const s = lsGet(':state', {});
   known = new Set(s.known || []); wrong = new Set(s.wrong || []); tests = s.tests || []; stamp = s.stamp || 0;
-  sents = lsGet(':sents', []); memos = lsGet(':memos', []); scripts = lsGet(':scripts', []);
+  sents = lsGet(':sents', []); memos = lsGet(':memos', []); scripts = lsGet(':scripts', []); usages = lsGet(':usages', []);
 }
 const stateObj = () => ({ known: [...known], wrong: [...wrong], tests: tests.slice(-300), stamp });
 let saveTimer, saving = false, again = false;
@@ -36,14 +36,14 @@ async function pushState() {
 }
 // 예문·질문·스크립트: 항목마다 문서 하나
 async function putItem(list, item) {
-  const arr = { sent: sents, memo: memos, script: scripts }[list];
+  const arr = { sent: sents, memo: memos, script: scripts, usage: usages }[list];
   const k = arr.findIndex(x => x.id === item.id);
   if (k >= 0) arr[k] = item; else arr.push(item);
   lsSet(':' + list + 's', arr);
   if (db) try { await db.doc(`${P()}/lists/${list}/${item.id}`).set(item); } catch { syncMsg('저장 실패 · 이 브라우저에만 저장 중'); }
 }
 async function delItem(list, id) {
-  const arr = { sent: sents, memo: memos, script: scripts }[list];
+  const arr = { sent: sents, memo: memos, script: scripts, usage: usages }[list];
   const k = arr.findIndex(x => x.id === id); if (k >= 0) arr.splice(k, 1);
   lsSet(':' + list + 's', arr);
   if (db) try { await db.doc(`${P()}/lists/${list}/${id}`).delete(); } catch {}
@@ -56,9 +56,9 @@ async function pullAll() {
       tests = [...tests, ...(r.tests || [])].filter(x => x && !seen.has(x.at) && seen.add(x.at)).sort((a, b) => a.at.localeCompare(b.at));
       if ((r.stamp || 0) > stamp) { known = new Set(r.known || []); wrong = new Set(r.wrong || []); stamp = r.stamp; }
     }
-    for (const [list, key] of [['sent', ':sents'], ['memo', ':memos'], ['script', ':scripts']]) {
+    for (const [list, key] of [['sent', ':sents'], ['memo', ':memos'], ['script', ':scripts'], ['usage', ':usages']]) {
       const qs = await db.collection(`${P()}/lists/${list}`).get();
-      const arr = { sent: sents, memo: memos, script: scripts }[list], have = new Set(arr.map(x => x.id));
+      const arr = { sent: sents, memo: memos, script: scripts, usage: usages }[list], have = new Set(arr.map(x => x.id));
       const remote = qs.docs.map(d => d.data());
       for (const x of remote) if (!have.has(x.id)) arr.push(x);
       const rid = new Set(remote.map(x => x.id));
@@ -151,7 +151,7 @@ function sentHTML(s, withWord) {
   const f = s.fb;
   return `<div class="note" data-sid="${s.id}">${withWord ? `<p><a href="#" data-act="goword" data-i="${D.byWord.get(s.w.toLowerCase()) ?? ''}"><b>${esc(s.w)}</b></a> <span class="tiny">${new Date(s.at).toLocaleDateString('ko-KR')}</span></p>` : ''}
 <p style="margin:0">✍️ ${esc(s.text)}</p>
-${f ? `<div class="fb">${f.ok ? '<b>✓ 단어를 맞게 썼어요</b>' : '<b>△ 고칠 점이 있어요</b>'}<br>고친 문장: ${esc(f.corrected)}<br>말하듯: <i>${esc(f.spoken)}</i><br><span class="muted">${esc(f.why)}</span></div>`
+${f ? `<div class="fb">${f.ok ? '<b>✓ 단어를 맞게 썼어요</b>' : '<b>△ 고칠 점이 있어요</b>'}<br>${f.register ? ` ${regTag(f.register)}` : ''}<br>고친 문장: ${esc(f.corrected)}<br>말하듯: <i>${esc(f.spoken)}</i>${f.alt ? `<br>업무에선 대신: <b>${esc(f.alt)}</b>` : ''}<br><span class="muted">${esc(f.why)}</span></div>`
  : s.busy ? '<div class="fb">Claude가 보는 중…</div>' : `<button class="ghost" data-act="fb" data-sid="${s.id}">Claude에게 봐 달라기</button>`}
 <button class="ghost" data-act="delsent" data-sid="${s.id}">지우기</button></div>`;
 }
@@ -160,10 +160,41 @@ function memoHTML(m, withWord) {
 <p style="margin:0">💬 ${esc(m.q)}</p>${m.a ? `<div class="fb" style="white-space:pre-wrap">${esc(m.a)}</div>` : m.busy ? `<div class="fb" data-ans="${m.id}">Claude가 답하는 중…</div>` : ''}
 <button class="ghost" data-act="delmemo" data-mid="${m.id}">지우기</button></div>`;
 }
+const regTag = r => `<span class="reg ${/시험/.test(r) ? 'r0' : /격식|문어/.test(r) ? 'r1' : 'r2'}">${esc(r)}</span>`;
+function usageHTML(i) {
+  const w = D.cards[i].w, u = usages.find(x => x.w === w);
+  const head = `<h3 style="font-size:20px">💼 업무에서 쓰기</h3><p class="tiny" style="margin:2px 0 8px">이집트·자메이카 KSP, 태양광 PF 회의·메일·설명에서 쓸 수 있는지와 예문</p>`;
+  if (!u) return `<div class="cardbox" style="padding:18px 22px;margin-bottom:14px">${head}${sample ? `<button data-act="usage" data-i="${i}">업무 예문 만들기</button>` : noClaude}</div>`;
+  if (u.busy) return `<div class="cardbox" style="padding:18px 22px;margin-bottom:14px">${head}<div class="fb">Claude가 만드는 중…</div></div>`;
+  return `<div class="cardbox" style="padding:18px 22px;margin-bottom:14px">${head}
+<p style="margin:0 0 6px">${regTag(u.register)} <span class="muted">${esc(u.why)}</span></p>
+${u.uses.map(x => `<div class="fb"><b>${esc(x.ctx)}</b> <span class="tiny">${esc(x.topic || '')}</span><br>${esc(x.en)}<br><span class="muted">${esc(x.ko)}</span></div>`).join('')}
+${u.avoid ? `<div class="fb"><b>이렇게는 쓰지 마세요</b><br>${esc(u.avoid)}</div>` : ''}
+${u.alts.length ? `<p style="margin:10px 0 0"><b>업무에선 이렇게</b></p>${u.alts.map(x => `<div class="fb"><b>${esc(x.word)}</b><br>${esc(x.en)}<br><span class="muted">${esc(x.ko)}</span></div>`).join('')}` : ''}
+${sample ? `<button class="ghost" data-act="usage" data-i="${i}">다시 만들기</button>` : ''}</div>`;
+}
+async function makeUsage(i) {
+  const c = D.cards[i], old = usages.find(x => x.w === c.w), u = { id: 'u-' + norm(c.w), w: c.w, busy: true };
+  if (old) Object.assign(old, { busy: true }); else usages.push(u);
+  refreshNotes();
+  try {
+    const r = await sample.json(`너는 한국인 직장인의 업무 영어 코치야. ${STYLE}\n${WORK}\n${REG}\n\n${wordCtx(c)}\n\n이 단어를 학습자의 실제 업무(${TOPICS.join(', ')})에서 ${CTX.join(', ')} 상황에 쓸 수 있는지 판단해 줘.\n- "업무 OK"면 세 상황 각각 하나씩, 실제로 할 법한 영어 문장을 만들어 줘(주제는 세 업무 중 자연스러운 것으로 골라서).\n- "격식·문어적"이면 어울리는 상황(주로 메일·보고서)에만 예문을 주고, 말로 할 때 대신 쓸 표현을 alternatives에 넣어 줘.\n- "시험용"이면 uses는 비우고, avoid에 왜 어색한지 쓰고, alternatives에 같은 뜻을 업무에서 자연스럽게 말하는 표현과 예문을 2개 넣어 줘.\n\nJSON만 출력: {"register": "업무 OK | 격식·문어적 | 시험용", "why": "판단 이유 한 문장", "uses": [{"ctx": "회의 진행|메일|설명·발표", "topic": "세 업무 중 하나", "en": "영어 문장", "ko": "번역"}], "avoid": "어색한 경우 이유, 없으면 빈 문자열", "alternatives": [{"word": "대신 쓸 표현", "en": "영어 문장", "ko": "번역"}]}`, { modelTier: 'default' });
+    const arr = (a, f) => (Array.isArray(a) ? a : []).map(f);
+    const val = { id: 'u-' + norm(c.w), w: c.w, at: new Date().toISOString(), register: String(r.register || ''), why: String(r.why || ''), avoid: String(r.avoid || ''),
+      uses: arr(r.uses, x => ({ ctx: String(x.ctx || ''), topic: String(x.topic || ''), en: String(x.en || ''), ko: String(x.ko || '') })),
+      alts: arr(r.alternatives, x => ({ word: String(x.word || ''), en: String(x.en || ''), ko: String(x.ko || '') })) };
+    const k = usages.findIndex(x => x.w === c.w); usages.splice(k, 1);
+    await putItem('usage', val);
+  } catch (e) {
+    const k = usages.findIndex(x => x.w === c.w); if (k >= 0 && !usages[k].uses) usages.splice(k, 1); else if (k >= 0) delete usages[k].busy;
+    syncMsg(e?.code === 'rate_limited' ? '잠시 뒤에 다시 눌러 주세요 (사용량 제한)' : '업무 예문을 만들지 못했어요');
+  }
+  refreshNotes();
+}
 function practiceHTML(i) {
   const w = D.cards[i].w, mine = sents.filter(s => s.w === w), qs = memos.filter(m => m.w === w);
-  return `<div class="cardbox" style="padding:18px 22px"><h3 style="font-size:20px">✍️ ${esc(w)}로 예문 써 보기</h3>
-<textarea class="sent-in" placeholder="${esc(w)}를 넣어 문장을 써 보세요 (일이나 일상 이야기로 쓰면 더 좋아요)"></textarea>
+  return `${usageHTML(i)}<div class="cardbox" style="padding:18px 22px"><h3 style="font-size:20px">✍️ ${esc(w)}로 예문 써 보기</h3>
+<textarea class="sent-in" placeholder="${esc(w)}를 넣어 문장을 써 보세요. 회의·메일에서 할 말로 쓰면, 업무에 자연스러운지(아니면 공부용인지)도 알려 줘요."></textarea>
 <div class="bar" style="margin:8px 0 0"><button data-act="addsent" data-i="${i}">저장하고 Claude에게 보기</button><button class="alt" data-act="addsent" data-i="${i}" data-nofb="1">저장만</button></div>
 ${mine.slice().reverse().map(s => sentHTML(s, false)).join('')}
 <h3 style="font-size:20px;margin-top:18px">💬 질문·메모</h3>
@@ -173,13 +204,17 @@ ${qs.slice().reverse().map(m => memoHTML(m, false)).join('')}${sample ? '' : noC
 }
 const wordCtx = c => `단어: ${c.w} (${c.pos || ''})\n뜻: ${c.meaning} / ${c.gloss || ''}\n어원: ${c.etym || ''}\n뉘앙스: ${c.note || ''}\n비교: ${c.vs || ''}\n예문: ${c.ex || ''}`;
 const STYLE = '한국어로 답해. 비유나 예시 이야기 말고 직접 설명해. 짧고 정확하게.';
+const WORK = `학습자 배경: 한국수출입은행 MDB사업부 KSP팀 심사역. 담당 업무: (1) 이집트 수에즈운하경제구역(SCZONE) 디지털화·제도개선 KSP (EBRD 공동 컨설팅), (2) 자메이카 GIS 기반 도로교통 데이터 관리 KSP (IDB 공동 컨설팅), (3) 태양광·BESS 프로젝트 파이낸스와 재생에너지 정책 연구. 대화 상대: 협력국 정부 관계자, MDB 담당자, 컨설턴트, 동료. 말투는 상대를 가르치지 않는 협력적인 톤.`;
+const REG = '말투 판단 기준: "업무 OK"(회의·메일에서 자연스러움), "격식·문어적"(보고서·공식 메일엔 되지만 말로 하면 딱딱함), "시험용"(실제 업무 대화에선 어색하거나 과장됨, GRE 공부용으로만). 억지로 끼워 넣지 말고, 어색하면 솔직하게 쓰지 말라고 하고 대신 쓸 쉬운 표현을 알려 줘.';
+const CTX = ['회의 진행', '메일', '설명·발표'];
+const TOPICS = ['이집트 수에즈운하경제구역 KSP', '자메이카 도로교통 데이터 KSP', '태양광·BESS 프로젝트 파이낸스'];
 async function feedback(s) {
   if (!sample) return;
   const c = D.cards[D.byWord.get(s.w.toLowerCase())];
   s.busy = true; refreshNotes();
   try {
-    const r = await sample.json(`너는 GRE 단어를 공부하는 한국인 직장인의 영어 코치야. ${STYLE}\n\n${wordCtx(c)}\n\n학습자가 쓴 예문: "${s.text}"\n\n다음 JSON만 출력해:\n{"ok": 단어를 의미·문법상 맞게 썼으면 true, "corrected": "자연스럽게 고친 문장 (고칠 게 없으면 원문)", "spoken": "같은 내용을 회의나 대화에서 실제로 말하듯 자연스럽게 바꾼 문장", "why": "무엇을 왜 고쳤는지, 이 단어의 뉘앙스에 맞게 썼는지 한국어 2~3문장"}`, { modelTier: 'default' });
-    s.fb = { ok: !!r.ok, corrected: String(r.corrected || ''), spoken: String(r.spoken || ''), why: String(r.why || '') };
+    const r = await sample.json(`너는 GRE 단어를 공부하는 한국인 직장인의 영어 코치야. ${STYLE}\n${WORK}\n${REG}\n\n${wordCtx(c)}\n\n학습자가 쓴 예문: "${s.text}"\n\n다음 JSON만 출력해:\n{"ok": 단어를 의미·문법상 맞게 썼으면 true, "corrected": "자연스럽게 고친 문장 (고칠 게 없으면 원문)", "spoken": "같은 내용을 회의나 대화에서 실제로 말하듯 자연스럽게 바꾼 문장 (이 단어가 말로 하기 어색하면 쉬운 단어로 바꿔서)", "register": "업무 OK | 격식·문어적 | 시험용 중 하나", "alt": "격식·문어적이거나 시험용이면 실제 업무에서 대신 쓸 표현, 아니면 빈 문자열", "why": "무엇을 왜 고쳤는지, 이 단어의 뉘앙스와 말투가 상황에 맞는지 한국어 2~3문장"}`, { modelTier: 'default' });
+    s.fb = { ok: !!r.ok, corrected: String(r.corrected || ''), spoken: String(r.spoken || ''), why: String(r.why || ''), register: String(r.register || ''), alt: String(r.alt || '') };
   } catch (e) { s.err = 1; if (e?.code === 'rate_limited') alertMsg('잠시 뒤에 다시 눌러 주세요 (사용량 제한)'); }
   delete s.busy; await putItem('sent', s); refreshNotes();
 }
@@ -188,7 +223,7 @@ async function askClaude(m) {
   const prev = memos.filter(x => x.w === m.w && x.a && x.id !== m.id).slice(-4).map(x => `Q: ${x.q}\nA: ${x.a}`).join('\n\n');
   m.busy = true; refreshNotes();
   try {
-    const r = await sample(`너는 GRE 단어를 공부하는 한국인 직장인을 돕는 영어 선생님이야. ${STYLE} 필요하면 영어 예문을 1~2개 들어 줘.\n\n${wordCtx(c)}\n\n${prev ? '이전 질문과 답:\n' + prev + '\n\n' : ''}질문: ${m.q}`, {
+    const r = await sample(`너는 GRE 단어를 공부하는 한국인 직장인을 돕는 영어 선생님이야. ${STYLE}\n${WORK}\n${REG}\n필요하면 학습자 업무 상황에 맞는 영어 예문을 1~2개 들고, 업무에서 쓰기 어색한 단어면 그렇다고 말하고 대신 쓸 표현을 알려 줘.\n\n${wordCtx(c)}\n\n${prev ? '이전 질문과 답:\n' + prev + '\n\n' : ''}질문: ${m.q}`, {
       modelTier: 'default', cache: false,
       onText: ({ text }) => { document.querySelectorAll(`[data-ans="${m.id}"]`).forEach(e => { e.textContent = text; }); },
     });
@@ -309,7 +344,7 @@ function goWord(i) {
 function renderNotes() {
   $('notes-sents').innerHTML = sents.slice().reverse().map(s => sentHTML(s, true)).join('') || '<p class="muted">아직 쓴 예문이 없어요. 단어 카드 아래 칸에서 써 보세요.</p>';
   $('notes-memos').innerHTML = memos.slice().reverse().map(m => memoHTML(m, true)).join('') || '<p class="tiny">아직 질문이 없어요.</p>';
-  $('scr-out').innerHTML = scripts.slice().reverse().map(s => `<div class="script"><b>${esc(s.topic || '말하기 스크립트')}</b> <span class="tiny">${new Date(s.at).toLocaleDateString('ko-KR')} · ${esc((s.words || []).join(', '))}</span>\n\n${esc(s.en)}\n\n<span class="muted">${esc(s.ko)}</span>\n<button class="ghost" data-act="delscr" data-id="${s.id}">지우기</button></div>`).join('') + (sample ? '' : noClaude);
+  $('scr-out').innerHTML = scripts.slice().reverse().map(s => `<div class="script"><b>${esc(s.topic || '말하기 스크립트')}</b> <span class="tiny">${new Date(s.at).toLocaleDateString('ko-KR')} · ${esc((s.words || []).join(', '))}</span>\n\n${esc(s.en)}\n\n<span class="muted">${esc(s.ko)}</span>${(s.skipped || []).length ? `\n\n<b>뺀 단어 (공부용)</b>\n${s.skipped.map(x => `· ${esc(x.word)}: ${esc(x.why)}`).join('\n')}` : ''}\n<button class="ghost" data-act="delscr" data-id="${s.id}">지우기</button></div>`).join('') + (sample ? '' : noClaude);
 }
 function refreshNotes() {
   if ($('v-notes').classList.contains('on')) renderNotes();
@@ -320,11 +355,12 @@ async function makeScript() {
   if (!sample) return;
   const n = +$('scr-n').value, use = sents.slice(-n);
   if (!use.length) { $('scr-out').insertAdjacentHTML('afterbegin', '<p class="tiny">먼저 예문을 몇 개 써 주세요.</p>'); return; }
-  const topic = $('scr-topic').value.trim();
+  const topic = $('scr-topic').value.trim() || $('scr-preset').value, ctx = $('scr-ctx').value;
   $('scr-go').disabled = true; $('scr-go').textContent = '만드는 중…';
   try {
-    const r = await sample.json(`한국인 직장인이 GRE 단어로 쓴 예문들이야. 이 단어들을 최대한 많이 자연스럽게 넣어서, 회의나 발표에서 실제로 말하듯 이어지는 영어 문단(150~220단어)을 만들어 줘. 짧은 문장만 나열하지 말고 연결어를 써서 길게 이어 말하는 흐름으로.${topic ? ` 주제: ${topic}.` : ''}\n\n예문:\n${use.map(s => `- [${s.w}] ${s.fb?.corrected || s.text}`).join('\n')}\n\nJSON만 출력: {"en": "영어 문단", "ko": "한국어 번역", "words": ["실제로 넣은 단어들"]}`, { modelTier: 'default' });
-    await putItem('script', { id: uidOf(), at: new Date().toISOString(), topic, en: String(r.en || ''), ko: String(r.ko || ''), words: (r.words || []).map(String) });
+    const r = await sample.json(`${WORK}\n${REG}\n\n학습자가 GRE 단어로 쓴 예문들이야. 상황: ${ctx}. 주제: ${topic}.\n이 상황에서 자연스러운 단어만 골라 넣어서, 실제로 ${ctx === '메일' ? '보낼 법한 업무 메일 본문' : '말하듯 이어지는 영어 문단'}(150~220단어)을 만들어 줘. 짧은 문장만 나열하지 말고 연결어로 길게 이어지게. 어색하거나 너무 문어적인 단어는 억지로 넣지 말고 skipped에 이유와 함께 적어 줘.\n\n예문:\n${use.map(s => `- [${s.w}] ${s.fb?.corrected || s.text}`).join('\n')}\n\nJSON만 출력: {"en": "영어", "ko": "한국어 번역", "words": ["실제로 넣은 단어들"], "skipped": [{"word": "뺀 단어", "why": "왜 이 상황에 어색한지 (예: 너무 문어적, 시험용)"}]}`, { modelTier: 'default' });
+    await putItem('script', { id: uidOf(), at: new Date().toISOString(), topic: `${ctx} · ${topic}`, en: String(r.en || ''), ko: String(r.ko || ''), words: (r.words || []).map(String),
+      skipped: (Array.isArray(r.skipped) ? r.skipped : []).map(x => ({ word: String(x.word || ''), why: String(x.why || '') })) });
   } catch (e) { syncMsg(e?.code === 'rate_limited' ? '잠시 뒤에 다시 눌러 주세요 (사용량 제한)' : '스크립트를 만들지 못했어요'); }
   $('scr-go').disabled = false; $('scr-go').textContent = '만들기'; renderNotes();
 }
@@ -377,6 +413,7 @@ const ACT = {
   },
   memo: b => { const q = b.closest('.cardbox').querySelector('.memo-in').value.trim(); if (!q) return; putItem('memo', { id: uidOf(), w: D.cards[+b.dataset.i].w, q, a: '', at: new Date().toISOString() }).then(refreshNotes); },
   delmemo: b => delItem('memo', b.dataset.mid).then(refreshNotes),
+  usage: b => makeUsage(+b.dataset.i),
   delscr: b => delItem('script', b.dataset.id).then(renderNotes),
 };
 document.addEventListener('click', e => {

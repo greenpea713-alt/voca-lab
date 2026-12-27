@@ -114,6 +114,7 @@ main{max-width:1400px;margin:auto;padding:20px 24px 60px}
 .note h3{font-size:20px;margin-bottom:6px}
 .fb{background:var(--mist);border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15px}
 .fb b{color:var(--gd)}
+.reg{display:inline-block;border-radius:99px;padding:1px 9px;font-size:13px;font-weight:600}.reg.r2{background:var(--g);color:#fff}.reg.r1{background:var(--warn);color:#fff}.reg.r0{background:var(--bad);color:#fff}
 .script{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px;white-space:pre-wrap}
 </style>
 <section class="view" id="v-notes">
@@ -125,8 +126,10 @@ main{max-width:1400px;margin:auto;padding:20px 24px 60px}
     </div>
     <aside class="side">
       <h3 style="font-size:22px">말하기 스크립트 만들기</h3>
-      <p class="tiny">내 예문에 쓴 단어들로 회의·발표에서 말하듯 이어지는 영어 문단을 만들어요.</p>
-      <input id="scr-topic" placeholder="주제 (선택) 예: 개발협력 사업 소개" style="width:100%;margin:6px 0">
+      <p class="tiny">내 예문의 단어로 회의·메일·발표용 영어를 만들어요. 그 상황에 어색한 단어는 빼고, 왜 공부용인지 알려 줘요.</p>
+      <div class="bar" style="margin:8px 0 6px"><select id="scr-ctx"><option>회의 진행</option><option>메일</option><option>설명·발표</option></select>
+      <select id="scr-preset"><option>이집트 수에즈운하경제구역 KSP</option><option>자메이카 도로교통 데이터 KSP</option><option>태양광·BESS 프로젝트 파이낸스</option></select></div>
+      <input id="scr-topic" placeholder="직접 주제 쓰기 (선택)" style="width:100%;margin:0 0 6px">
       <div class="bar"><select id="scr-n"><option value="8">최근 예문 8개</option><option value="15">최근 15개</option><option value="30">최근 30개</option></select><button id="scr-go">만들기</button></div>
       <div id="scr-out"></div>
       <h3 style="font-size:22px;margin-top:22px">질문·메모 모음</h3>
