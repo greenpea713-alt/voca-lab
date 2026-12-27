@@ -1864,7 +1864,11 @@
         "propitiate",
         "soothe",
         "calm"
-      ]
+      ],
+      "vs": "placate: 화난 사람을 달래다(가장 일반) · appease: 요구를 들어주며 달래다(굴복 뉘앙스, appeasement 유화정책) · mollify: 화·불만을 누그러뜨리다 · pacify: 진정시키다(아기·폭동) · conciliate: 양보하며 회유하다(적대 관계) · propitiate: 바치거나 맞춰 줘서 노여움을 풀다(신·권력자, 문어적)",
+      "note": "가장 무난한 '달래다'. placate critics/investors.",
+      "ex2": "The ministry tried to placate local residents with new jobs.",
+      "ko2": "부처는 일자리를 약속하며 주민들을 달래려 했다."
     },
     {
       "w": "appease",
@@ -1885,7 +1889,11 @@
         "propitiate",
         "soothe",
         "calm"
-      ]
+      ],
+      "vs": "placate: 화난 사람을 달래다(가장 일반) · appease: 요구를 들어주며 달래다(굴복 뉘앙스, appeasement 유화정책) · mollify: 화·불만을 누그러뜨리다 · pacify: 진정시키다(아기·폭동) · conciliate: 양보하며 회유하다(적대 관계) · propitiate: 바치거나 맞춰 줘서 노여움을 풀다(신·권력자, 문어적)",
+      "note": "요구를 들어주며 달래는 것. 정치에서는 굴복의 뉘앙스(appeasement 유화정책).",
+      "ex2": "The concession was seen as an attempt to appease the unions.",
+      "ko2": "그 양보는 노조를 달래려는 시도로 여겨졌다."
     },
     {
       "w": "mollify",
@@ -1906,7 +1914,11 @@
         "propitiate",
         "soothe",
         "calm"
-      ]
+      ],
+      "vs": "placate: 화난 사람을 달래다(가장 일반) · appease: 요구를 들어주며 달래다(굴복 뉘앙스, appeasement 유화정책) · mollify: 화·불만을 누그러뜨리다 · pacify: 진정시키다(아기·폭동) · conciliate: 양보하며 회유하다(적대 관계) · propitiate: 바치거나 맞춰 줘서 노여움을 풀다(신·권력자, 문어적)",
+      "note": "화·불만을 누그러뜨림. 상대 감정이 대상.",
+      "ex2": "A quick apology helped mollify the client.",
+      "ko2": "빠른 사과로 고객의 화가 누그러졌다."
     },
     {
       "w": "pacify",
@@ -1927,7 +1939,11 @@
         "propitiate",
         "soothe",
         "calm"
-      ]
+      ],
+      "vs": "placate: 화난 사람을 달래다(가장 일반) · appease: 요구를 들어주며 달래다(굴복 뉘앙스, appeasement 유화정책) · mollify: 화·불만을 누그러뜨리다 · pacify: 진정시키다(아기·폭동) · conciliate: 양보하며 회유하다(적대 관계) · propitiate: 바치거나 맞춰 줘서 노여움을 풀다(신·권력자, 문어적)",
+      "note": "진정시키다. 우는 아이, 폭동, 지역(군사적 평정)에.",
+      "ex2": "Police struggled to pacify the crowd.",
+      "ko2": "경찰은 군중을 진정시키느라 애를 먹었다."
     },
     {
       "w": "conciliate",
@@ -1948,7 +1964,11 @@
         "propitiate",
         "soothe",
         "calm"
-      ]
+      ],
+      "vs": "placate: 화난 사람을 달래다(가장 일반) · appease: 요구를 들어주며 달래다(굴복 뉘앙스, appeasement 유화정책) · mollify: 화·불만을 누그러뜨리다 · pacify: 진정시키다(아기·폭동) · conciliate: 양보하며 회유하다(적대 관계) · propitiate: 바치거나 맞춰 줘서 노여움을 풀다(신·권력자, 문어적)",
+      "note": "양보하며 적대적인 상대를 회유. 명사 conciliation(조정).",
+      "ex2": "The new manager tried to conciliate both factions.",
+      "ko2": "새 관리자는 양쪽 파벌을 모두 회유하려 했다."
     },
     {
       "w": "propitiate",
@@ -1969,7 +1989,11 @@
         "conciliate",
         "soothe",
         "calm"
-      ]
+      ],
+      "vs": "placate: 화난 사람을 달래다(가장 일반) · appease: 요구를 들어주며 달래다(굴복 뉘앙스, appeasement 유화정책) · mollify: 화·불만을 누그러뜨리다 · pacify: 진정시키다(아기·폭동) · conciliate: 양보하며 회유하다(적대 관계) · propitiate: 바치거나 맞춰 줘서 노여움을 풀다(신·권력자, 문어적)",
+      "note": "제물을 바쳐 신을 달래던 데서 온 말. 문어적, 회의에선 거의 안 씀. propitious(길한)와 어원 같음.",
+      "ex2": "Ancient people offered sacrifices to propitiate the gods.",
+      "ko2": "고대인들은 신의 노여움을 풀려고 제물을 바쳤다."
     },
     {
       "w": "exacerbate",
@@ -2387,7 +2411,11 @@
       "syn": [
         "thrifty",
         "economical"
-      ]
+      ],
+      "vs": "frugal: 검소한(긍정) · thrifty: 알뜰한(긍정) · parsimonious: 지나치게 인색한(부정), 통계에선 '간결한 모형' · penurious: 극빈한, 또는 인색한 · stingy: 쩨쩨한(구어)",
+      "note": "검소하고 낭비하지 않는. 긍정적. a frugal lifestyle.",
+      "ex2": "She lives a frugal life to save for graduate school.",
+      "ko2": "그녀는 대학원 학비를 모으려고 검소하게 산다."
     },
     {
       "w": "thrifty",
@@ -2403,7 +2431,11 @@
       "syn": [
         "frugal",
         "economical"
-      ]
+      ],
+      "vs": "frugal: 검소한(긍정) · thrifty: 알뜰한(긍정) · parsimonious: 지나치게 인색한(부정), 통계에선 '간결한 모형' · penurious: 극빈한, 또는 인색한 · stingy: 쩨쩨한(구어)",
+      "note": "알뜰하게 아껴 쓰는. 긍정적, 구어에 가까움.",
+      "ex2": "Thrifty shoppers wait for the sales.",
+      "ko2": "알뜰한 소비자들은 세일을 기다린다."
     },
     {
       "w": "parsimonious",
@@ -2420,7 +2452,11 @@
         "penurious",
         "stingy",
         "miserly"
-      ]
+      ],
+      "vs": "frugal: 검소한(긍정) · thrifty: 알뜰한(긍정) · parsimonious: 지나치게 인색한(부정), 통계에선 '간결한 모형' · penurious: 극빈한, 또는 인색한 · stingy: 쩨쩨한(구어)",
+      "note": "① 지나치게 인색한(부정) ② 통계·경제학: 변수를 최소로 쓴 간결한 모형(a parsimonious model, 긍정).",
+      "ex2": "We prefer a parsimonious specification with fewer variables.",
+      "ko2": "변수가 적은 간결한 모형 설정을 선호한다."
     },
     {
       "w": "stint",
@@ -2545,7 +2581,11 @@
         "impoverished",
         "needy",
         "penniless"
-      ]
+      ],
+      "vs": "frugal: 검소한(긍정) · thrifty: 알뜰한(긍정) · parsimonious: 지나치게 인색한(부정), 통계에선 '간결한 모형' · penurious: 극빈한, 또는 인색한 · stingy: 쩨쩨한(구어)",
+      "note": "① 극빈한 ② 인색한. 문어적.",
+      "ex2": "He grew up in penurious circumstances.",
+      "ko2": "그는 몹시 가난한 환경에서 자랐다."
     },
     {
       "w": "affluent",
@@ -3875,7 +3915,11 @@
         "esoteric",
         "obscure",
         "impenetrable"
-      ]
+      ],
+      "vs": "esoteric: 소수 전문가만 아는 · arcane: 비밀스럽고 알기 어려운(오래된 규칙·절차) · abstruse: 내용 자체가 난해한 · recondite: 깊이 숨겨진, 심오한(문어)",
+      "note": "내용 자체가 어려워 이해하기 힘든. abstruse theory.",
+      "ex2": "The paper is too abstruse for a general audience.",
+      "ko2": "그 논문은 일반 독자에게 너무 난해하다."
     },
     {
       "w": "recondite",
@@ -3896,7 +3940,11 @@
         "impenetrable",
         "profound",
         "deep"
-      ]
+      ],
+      "vs": "esoteric: 소수 전문가만 아는 · arcane: 비밀스럽고 알기 어려운(오래된 규칙·절차) · abstruse: 내용 자체가 난해한 · recondite: 깊이 숨겨진, 심오한(문어)",
+      "note": "깊이 숨겨져 잘 알려지지 않은. 매우 문어적.",
+      "ex2": "He enjoys recondite debates about legal history.",
+      "ko2": "그는 법제사에 관한 심오한 논쟁을 즐긴다."
     },
     {
       "w": "arcane",
@@ -3917,7 +3965,11 @@
         "impenetrable",
         "mysterious",
         "secret"
-      ]
+      ],
+      "vs": "esoteric: 소수 전문가만 아는 · arcane: 비밀스럽고 알기 어려운(오래된 규칙·절차) · abstruse: 내용 자체가 난해한 · recondite: 깊이 숨겨진, 심오한(문어)",
+      "note": "오래되고 복잡해서 알기 어려운 규칙·절차에 자주. arcane rules.",
+      "ex2": "The approval process is governed by arcane rules.",
+      "ko2": "승인 절차는 알기 어려운 규정에 따라 움직인다."
     },
     {
       "w": "esoteric",
@@ -3936,7 +3988,11 @@
         "arcane",
         "obscure",
         "impenetrable"
-      ]
+      ],
+      "vs": "esoteric: 소수 전문가만 아는 · arcane: 비밀스럽고 알기 어려운(오래된 규칙·절차) · abstruse: 내용 자체가 난해한 · recondite: 깊이 숨겨진, 심오한(문어)",
+      "note": "'난해한'보다 '소수 전문가만 아는'이 핵심. esoteric topic/knowledge.",
+      "ex2": "Tax equity can seem esoteric to newcomers.",
+      "ko2": "택스 에쿼티는 처음 접하는 사람에게는 소수만 아는 이야기처럼 보일 수 있다."
     },
     {
       "w": "opaque",
@@ -4151,7 +4207,11 @@
       "syn": [
         "hypocritical",
         "selfrighteous"
-      ]
+      ],
+      "vs": "sanctimonious: 도덕적으로 우월한 척 훈계하는 · self-righteous: 자기만 옳다고 믿는 · hypocritical: 말과 행동이 다른(위선적인)",
+      "note": "도덕적으로 우월한 척 훈계하는 태도. self-righteous와 비슷, hypocritical은 '위선적인'(말과 행동이 다름).",
+      "ex2": "His sanctimonious lecture annoyed everyone.",
+      "ko2": "그의 독선적인 훈계에 모두 짜증이 났다."
     },
     {
       "w": "hypocritical",
@@ -7937,7 +7997,11 @@
       "syn": [
         "eloquent",
         "fluent"
-      ]
+      ],
+      "vs": "articulate: 생각을 조리 있게 말하다(형용사: 말을 잘하는) · enunciate: 발음을 또렷이 하다, 원칙을 명확히 밝히다 · eloquent: 감동적으로 말을 잘하는",
+      "note": "형용사 '말을 조리 있게 잘하는', 동사 '생각을 분명히 표현하다'.",
+      "ex2": "Can you articulate the main objective in one sentence?",
+      "ko2": "핵심 목표를 한 문장으로 분명히 말해 주실 수 있나요?"
     },
     {
       "w": "explicit",
@@ -10698,7 +10762,11 @@
         "flood",
         "swamp",
         "overwhelm"
-      ]
+      ],
+      "vs": "inundate: 물에 잠기게 하다, 업무에서 be inundated with(쏟아지다) · deluge: 홍수, 한꺼번에 몰려드는 것(명사로 자주: a deluge of complaints)",
+      "note": "홍수, 한꺼번에 몰려드는 것. a deluge of emails/complaints.",
+      "ex2": "The office received a deluge of inquiries.",
+      "ko2": "사무실에 문의가 빗발쳤다."
     },
     {
       "w": "inundate",
@@ -10716,7 +10784,11 @@
         "flood",
         "swamp",
         "overwhelm"
-      ]
+      ],
+      "vs": "inundate: 물에 잠기게 하다, 업무에서 be inundated with(쏟아지다) · deluge: 홍수, 한꺼번에 몰려드는 것(명사로 자주: a deluge of complaints)",
+      "note": "업무에서는 be inundated with(~이 쏟아지다)로 훨씬 자주 씀.",
+      "ex2": "We were inundated with applications after the announcement.",
+      "ko2": "공고 후 지원서가 쏟아졌다."
     },
     {
       "w": "saturate",
@@ -29855,7 +29927,11 @@
         "joking",
         "glib",
         "jocular"
-      ]
+      ],
+      "vs": "facetious: 진지해야 할 때 실없이 농담하는(부적절함) · flippant: 진지한 일을 가볍게 넘기는(경솔함) · jocular: 익살스럽고 유쾌한(대체로 긍정)",
+      "note": "진지해야 할 때 실없이 농담하는. 'I'm being facetious(농담이에요)'로 자주.",
+      "ex2": "I was being facetious; I didn't mean it seriously.",
+      "ko2": "농담한 거예요. 진지하게 한 말은 아니었어요."
     },
     {
       "w": "aphorism",
@@ -29892,7 +29968,11 @@
         "playful",
         "jesting",
         "jovial"
-      ]
+      ],
+      "vs": "facetious: 진지해야 할 때 실없이 농담하는(부적절함) · flippant: 진지한 일을 가볍게 넘기는(경솔함) · jocular: 익살스럽고 유쾌한(대체로 긍정)",
+      "note": "익살스럽고 유쾌한. 대체로 긍정적.",
+      "ex2": "He opened the meeting in a jocular tone.",
+      "ko2": "그는 익살스러운 말투로 회의를 시작했다."
     },
     {
       "w": "guffaw",
@@ -29949,7 +30029,8 @@
       ],
       "note": "진지해야 할 때 가볍게 구는 것. '마음을 쉽게 바꾸는'은 fickle·capricious. a flippant remark(경솔한 말).",
       "ex2": "His flippant reply to a serious question upset the panel.",
-      "ko2": "진지한 질문에 가볍게 답해서 패널이 언짢아했다."
+      "ko2": "진지한 질문에 가볍게 답해서 패널이 언짢아했다.",
+      "vs": "facetious: 진지해야 할 때 실없이 농담하는(부적절함) · flippant: 진지한 일을 가볍게 넘기는(경솔함) · jocular: 익살스럽고 유쾌한(대체로 긍정)"
     },
     {
       "w": "idiosyncrasy",
@@ -31677,7 +31758,11 @@
         "favorable",
         "propitious",
         "lucky"
-      ]
+      ],
+      "vs": "auspicious: 시작이 길한(auspicious start) · propitious: 상황·때가 유리한(propitious moment) ↔ unpropitious, inauspicious: 불길한, 형편이 나쁜",
+      "note": "시작·날이 길한. an auspicious start/day.",
+      "ex2": "The project got off to an auspicious start.",
+      "ko2": "그 사업은 순조롭게 출발했다."
     },
     {
       "w": "fortuitous",
@@ -31915,7 +32000,11 @@
         "unpromising",
         "inauspicious",
         "adverse"
-      ]
+      ],
+      "vs": "auspicious: 시작이 길한(auspicious start) · propitious: 상황·때가 유리한(propitious moment) ↔ unpropitious, inauspicious: 불길한, 형편이 나쁜",
+      "note": "상황·때가 불리한. 문어적, 말로는 unfavorable.",
+      "ex2": "The timing was unpropitious for a new bond issue.",
+      "ko2": "새 채권을 발행하기엔 시기가 좋지 않았다."
     },
     {
       "w": "cerebral",
@@ -34458,6 +34547,68 @@
         "abuse",
         "revile"
       ]
+    },
+    {
+      "w": "flaunt",
+      "pos": "동",
+      "pron": "플론트",
+      "meaning": "과시하다",
+      "gloss": "show off ostentatiously",
+      "ex": "He likes to flaunt his wealth.",
+      "ko": "그는 부를 과시하길 좋아한다.",
+      "combo": "flaunt one's wealth 부를 과시하다· if you've got it, flaunt it 가진 게 있으면 자랑하라",
+      "etym": "16세기 영어, 어원 불확실(깃발이 펄럭이다는 뜻과 연관 추정). 남들 보란 듯 내보이는.",
+      "week": 10,
+      "syn": [
+        "parade",
+        "show off"
+      ],
+      "note": "부정적 뉘앙스. flout(규칙을 무시하다)와 원어민도 자주 헷갈리니 짝으로 외우기.",
+      "ex2": "The firm flaunted its record profits during the downturn.",
+      "ko2": "그 회사는 불황기에 사상 최대 이익을 과시했다.",
+      "vs": "flaunt: 재산·능력을 과시하다 · flout: 규칙을 대놓고 무시하다 · 원어민도 자주 헷갈림: flout the rules, flaunt the wealth"
+    },
+    {
+      "w": "enunciate",
+      "pos": "동",
+      "pron": "이넌시에이트",
+      "meaning": "또렷이 발음하다; 명확히 밝히다",
+      "gloss": "pronounce clearly; state clearly",
+      "ex": "Please enunciate each word clearly.",
+      "ko": "단어 하나하나를 또렷하게 발음해 주세요.",
+      "combo": "enunciate clearly 또렷이 발음하다· enunciate a principle/policy 원칙·정책을 명확히 밝히다",
+      "etym": "라틴어 e(밖으로) + nuntiare(알리다). 밖으로 분명히 알리다.",
+      "week": 6,
+      "syn": [
+        "articulate",
+        "pronounce",
+        "state"
+      ],
+      "note": "발음을 또렷이 하는 것, 그리고 원칙·정책을 공식적으로 밝히는 것 두 가지.",
+      "ex2": "The minister enunciated three principles for the reform.",
+      "ko2": "장관은 개혁의 세 가지 원칙을 밝혔다.",
+      "vs": "articulate: 생각을 조리 있게 말하다(형용사: 말을 잘하는) · enunciate: 발음을 또렷이 하다, 원칙을 명확히 밝히다 · eloquent: 감동적으로 말을 잘하는"
+    },
+    {
+      "w": "propitious",
+      "pos": "형",
+      "pron": "프러피셔스",
+      "meaning": "유리한, 길한",
+      "gloss": "favorable; indicating a good chance of success",
+      "ex": "It was a propitious moment to launch the fund.",
+      "ko": "펀드를 출시하기에 좋은 때였다.",
+      "combo": "propitious moment/time 좋은 때· propitious for ~에 유리한",
+      "etym": "라틴어 propitius(호의적인). propitiate(노여움을 풀다)와 같은 뿌리.",
+      "week": 25,
+      "syn": [
+        "favorable",
+        "auspicious",
+        "advantageous"
+      ],
+      "note": "상황·때가 유리한. 반대말 unpropitious. auspicious는 시작이 길한 쪽에 더 많이 씀.",
+      "ex2": "Conditions are propitious for new solar investment.",
+      "ko2": "새 태양광 투자에 유리한 여건이다.",
+      "vs": "auspicious: 시작이 길한(auspicious start) · propitious: 상황·때가 유리한(propitious moment) ↔ unpropitious, inauspicious: 불길한, 형편이 나쁜"
     }
   ],
   "weeks": [
