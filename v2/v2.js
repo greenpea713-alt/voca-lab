@@ -234,7 +234,7 @@ async function askClaude(m) {
 function alertMsg(t) { syncMsg(t); }
 
 /* ================= 시험지: 주차 하나 = 종이 셀프 테스트 한 장 ================= */
-let sh = null; // {key, dir, items, ans, marks, hints, graded, at, sel, onlyMiss}
+let sh = null, popMarks = false; // {key, dir, items, ans, marks, hints, graded, at, sel, onlyMiss}
 function sheetPool(key) {
   if (key === 'wrong') return D.cards.map((c, i) => wrong.has(c.w) ? i : -1).filter(i => i >= 0).slice(0, 90);
   const wk = +key.slice(1); return D.cards.map((c, i) => c.week === wk ? i : -1).filter(i => i >= 0);
@@ -265,6 +265,8 @@ function renderSheet() {
 <button class="mk ${m === null ? '' : 'm' + m}" data-act="mark" data-k="${k}" aria-label="채점 표시">${m === null ? '·' : ['✗', '△', '○'][m]}</button>
 ${sh.graded && m !== 2 ? `<span class="hint">${esc(ko ? c.meaning : c.w)}${sh.hints[k] ? ' · ' + esc(sh.hints[k]) : ''}</span>` : ''}</div>`;
   }).join('');
+  $('sheet-rows').classList.toggle('graded', popMarks);
+  if (popMarks) $('sheet-rows').querySelectorAll('.mk').forEach((b, n) => b.style.setProperty('--d', Math.min(n * 0.012, 0.9) + 's'));
   renderSheetSum();
 }
 function renderSheetSum() {
@@ -285,7 +287,8 @@ function gradeSheet() {
     sh.marks[k] = ok ? (unsure ? 1 : 2) : 0; sh.hints[k] = hint;
   });
   sh.graded = true; sh.at = sh.at || new Date().toISOString();
-  recordSheet(); renderSheet();
+  recordSheet(); popMarks = true; renderSheet(); popMarks = false;
+  countUp($('sheet-score'), renderSheetSum());
   const first = sh.marks.findIndex(m => m !== 2); if (first >= 0) pick(first);
   scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -299,13 +302,14 @@ function recordSheet() {
 }
 function pick(k) {
   sh.sel = k; document.querySelectorAll('#sheet-rows .row').forEach(r => r.classList.toggle('sel', +r.dataset.r === k));
-  sideWord = sh.items[k]; renderSheetSide();
+  const changed = sideWord !== sh.items[k]; sideWord = sh.items[k]; renderSheetSide(); if (changed) pickAnim();
 }
 let sideWord = null;
 function renderSheetSide() { if (sideWord !== null) $('sheet-side').innerHTML = detailHTML(sideWord) + '<div style="margin-top:14px"></div>' + practiceHTML(sideWord); }
+function pickAnim() { anim($('sheet-side'), 'fade'); }
 
 /* ================= 단어 카드 ================= */
-let idx = [], ci = 0, reveal = false;
+let idx = [], ci = 0, reveal = false, cardDir = 0;
 function resetCards() {
   const wk = +$('card-week').value, mode = $('card-mode').value, q = $('card-q').value.trim().toLowerCase();
   idx = [];
@@ -326,13 +330,15 @@ function renderCard() {
   $('card-prog').style.width = Math.round(100 * (ci + 1) / idx.length) + '%';
   $('card-main').innerHTML = `<span class="chip">WEEK ${c.week}</span>${known.has(c.w) ? ' <span class="chip">외움</span>' : ''}${wrong.has(c.w) ? ' <span class="chip" style="color:var(--bad)">오답</span>' : ''}
 <div class="cw">${esc(c.w)}</div><p class="muted" style="margin:0">${esc(c.pron || '')}${c.pos ? ' · ' + esc(c.pos) : ''} <button class="ghost" data-act="say" data-i="${i}">🔊 발음</button></p>
-${reveal ? `<p style="font-size:22px;margin:14px 0 0"><b>${esc(c.meaning)}</b> <span class="muted" style="font-size:16px">${esc(c.gloss || '')}</span></p>` : '<p class="muted" style="margin-top:14px">뜻을 떠올려 본 뒤 해설을 열어 보세요.</p>'}
+${reveal ? `<p class="mean fade"><b>${esc(c.meaning)}</b> <span class="muted" style="font-size:1rem">${esc(c.gloss || '')}</span></p>` : '<p class="muted" style="margin-top:14px">뜻을 떠올려 본 뒤 해설을 열어 보세요.</p>'}
 <div class="cnav"><button class="alt" data-act="prev">← 이전</button>${reveal ? '' : '<button data-act="reveal">해설 보기</button>'}<button class="alt" data-act="next">다음 →</button>
 <button class="alt" data-act="again">다시 보기</button><button data-act="ok">✓ 외웠어요</button></div>`;
   $('card-side').innerHTML = reveal ? detailHTML(i) : '<p class="muted">해설 보기를 누르면 뜻·어원·뉘앙스·비교·예문이 여기에 나와요.</p>';
   $('card-practice').innerHTML = practiceHTML(i);
+  if (cardDir) anim($('card-main'), cardDir > 0 ? 'enter-l' : 'enter-r');
+  anim($('card-side'), 'fade');
 }
-function moveCard(n) { ci = (ci + n + idx.length) % idx.length; reveal = false; renderCard(); }
+function moveCard(n) { ci = (ci + n + idx.length) % idx.length; reveal = false; cardDir = n; renderCard(); cardDir = 0; }
 function markCard(ok) { const w = D.cards[idx[ci]].w; if (ok) { known.add(w); wrong.delete(w); } else { wrong.add(w); known.delete(w); } saveState(); moveCard(1); }
 function goWord(i) {
   if (!(i >= 0)) return;
@@ -383,6 +389,14 @@ async function importOld(file) {
 }
 
 /* ================= 공통 ================= */
+// 모션: 같은 클래스를 다시 붙여 애니메이션을 처음부터 재생
+function anim(el, cls) { if (!el) return; el.classList.remove('enter', 'enter-l', 'enter-r', 'fade'); void el.offsetWidth; el.classList.add(cls); }
+function countUp(el, to) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = to + '점'; return; }
+  const t0 = performance.now(), dur = 700;
+  const step = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - (1 - p) ** 3; el.textContent = Math.round(to * e) + '점'; if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function say(t) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .9; speechSynthesis.speak(u); } catch {} }
 function tab(v) {
@@ -393,7 +407,7 @@ function tab(v) {
 function renderAll() { renderSheet(); if (idx.length) renderCard(); renderNotes(); renderHist(); }
 
 const ACT = {
-  pick: b => pick(+b.dataset.k),
+  pick: b => { pick(+b.dataset.k); if (innerWidth < 1020) $('sheet-side').scrollIntoView({ behavior: 'smooth', block: 'start' }); },
   mark: b => { const k = +b.dataset.k; if (!sh.graded) return pick(k); sh.marks[k] = sh.marks[k] === 2 ? 1 : sh.marks[k] === 1 ? 0 : 2; recordSheet(); renderSheet(); pick(k); },
   say: b => say(D.cards[+b.dataset.i].w),
   goword: b => goWord(+b.dataset.i),
