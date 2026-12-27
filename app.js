@@ -193,7 +193,7 @@ function renderCard() {
   const row = (label, v) => v ? `<p><strong>${label}</strong> ${esc(v)}</p>` : '';
   $('card-reader').innerHTML = `<div class="quiz-main"><span class="chip">WEEK ${c.week}</span><div class="word">${esc(c.w)}</div>
 <button class="btn alt" data-act="say">🔊 발음 듣기</button>
-${reveal ? `<div class="detail"><p><strong>발음</strong> ${esc(c.pron)}${c.pos ? ' · ' + esc(c.pos) : ''}</p>${row('뜻', c.meaning)}${c.ex ? `<p>${esc(c.ex)}</p>` : ''}${c.ko ? `<p class="muted">${esc(c.ko)}</p>` : ''}${row('동의어', (c.syn || []).join(', '))}${row('자주 쓰는 표현', c.combo)}${row('어원', c.etym)}${row('뉘앙스', c.note)}${c.ex2 ? `<p>${esc(c.ex2)}<br><span class="muted">${esc(c.ko2)}</span></p>` : ''}${likeRow(indices[idx])}</div>`
+${reveal ? detailHTML(indices[idx])
  : '<p class="muted">뜻과 예문을 떠올려 봐.</p>'}
 <div class="cardnav first"><button class="btn alt" data-act="again">다시 보기</button><button class="btn" data-act="ok">✓ 외웠어요</button></div>
 <div class="cardnav"><button class="btn alt" data-act="prev">← 이전</button>${reveal ? '' : '<button class="btn" data-act="reveal">해설 보기</button>'}<button class="btn alt" data-act="next">다음 →</button></div></div>`;
