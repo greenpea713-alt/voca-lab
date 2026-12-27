@@ -131,6 +131,36 @@ function gradeKo(input, i) {
   return null;
 }
 
+/* ---------- 자세한 설명 (틀리거나 헷갈린 단어) ---------- */
+// 철자가 비슷한 단어: immure ↔ demure ↔ inure 처럼 헷갈리기 쉬운 것 (짧은 단어는 1글자, 나머지는 2글자 차이까지)
+const LIKE = new Map();
+function lookalikes(i) {
+  if (LIKE.has(i)) return LIKE.get(i);
+  const a = norm(D.cards[i].w), lim = a.length <= 4 ? 1 : 2, out = [];
+  if (a.length >= 4) D.cards.forEach((c, j) => {
+    const b = norm(c.w);
+    if (j === i || b === a || b.length < 4 || Math.abs(a.length - b.length) > lim) return;
+    const dd = editDist(a, b);
+    if (dd <= lim) out.push([dd, j]);
+  });
+  const r = out.sort((x, y) => x[0] - y[0]).slice(0, 4).map(x => x[1]);
+  LIKE.set(i, r); return r;
+}
+function likeRow(i) {
+  const like = lookalikes(i).map(j => `${esc(D.cards[j].w)} <span class="muted">(${esc(D.cards[j].meaning)})</span>`).join(' · ');
+  return like ? `<p><strong>헷갈리는 단어</strong> ${like}</p>` : '';
+}
+// 뜻 · 어원 · 뉘앙스 · 예문 2개 · 표현 · 동의어 · 헷갈리는 단어
+function detailHTML(i) {
+  const c = D.cards[i], row = (l, v) => v ? `<p><strong>${l}</strong> ${esc(v)}</p>` : '';
+  const ex = (e, k) => e ? `<p>${esc(e)}${k ? `<br><span class="muted">${esc(k)}</span>` : ''}</p>` : '';
+  return `<div class="detail why-body"><p><strong>${esc(c.w)}</strong> <span class="muted">${esc(c.pron || '')}${c.pos ? ' · ' + esc(c.pos) : ''}</span></p>
+${row('뜻', c.meaning + (c.gloss ? ` (${c.gloss})` : ''))}${row('어원', c.etym)}${row('뉘앙스', c.note)}
+${c.ex || c.ex2 ? '<p><strong>예문</strong></p>' : ''}${ex(c.ex, c.ko)}${ex(c.ex2, c.ko2)}
+${row('자주 쓰는 표현', c.combo)}${row('동의어', (c.syn || []).join(', '))}${likeRow(i)}</div>`;
+}
+const whyBlock = w => `<details class="why" open><summary>자세한 설명</summary>${detailHTML(D.byWord.get(w.toLowerCase()))}</details>`;
+
 /* ---------- 탭 ---------- */
 function tab(id) {
   document.querySelectorAll('.screen').forEach(e => e.classList.toggle('active', e.id === id));
@@ -163,7 +193,7 @@ function renderCard() {
   const row = (label, v) => v ? `<p><strong>${label}</strong> ${esc(v)}</p>` : '';
   $('card-reader').innerHTML = `<div class="quiz-main"><span class="chip">WEEK ${c.week}</span><div class="word">${esc(c.w)}</div>
 <button class="btn alt" data-act="say">🔊 발음 듣기</button>
-${reveal ? `<div class="detail"><p><strong>발음</strong> ${esc(c.pron)}${c.pos ? ' · ' + esc(c.pos) : ''}</p>${row('뜻', c.meaning)}${c.ex ? `<p>${esc(c.ex)}</p>` : ''}${c.ko ? `<p class="muted">${esc(c.ko)}</p>` : ''}${row('동의어', (c.syn || []).join(', '))}${row('자주 쓰는 표현', c.combo)}${row('어원', c.etym)}</div>`
+${reveal ? `<div class="detail"><p><strong>발음</strong> ${esc(c.pron)}${c.pos ? ' · ' + esc(c.pos) : ''}</p>${row('뜻', c.meaning)}${c.ex ? `<p>${esc(c.ex)}</p>` : ''}${c.ko ? `<p class="muted">${esc(c.ko)}</p>` : ''}${row('동의어', (c.syn || []).join(', '))}${row('자주 쓰는 표현', c.combo)}${row('어원', c.etym)}${row('뉘앙스', c.note)}${c.ex2 ? `<p>${esc(c.ex2)}<br><span class="muted">${esc(c.ko2)}</span></p>` : ''}${likeRow(indices[idx])}</div>`
  : '<p class="muted">뜻과 예문을 떠올려 봐.</p>'}
 <div class="cardnav first"><button class="btn alt" data-act="again">다시 보기</button><button class="btn" data-act="ok">✓ 외웠어요</button></div>
 <div class="cardnav"><button class="btn alt" data-act="prev">← 이전</button>${reveal ? '' : '<button class="btn" data-act="reveal">해설 보기</button>'}<button class="btn alt" data-act="next">다음 →</button></div></div>`;
@@ -195,18 +225,19 @@ function openWord(i) {
 }
 
 /* ---------- 시험 ---------- */
-let quiz = [], qi = 0, correct = 0, answers = [], dir = 'en', lastRec = null;
-const DIR_LABEL = { en: '한→영', ko: '영→한' };
+let quiz = [], qi = 0, correct = 0, answers = [], dir = 'en', lastRec = null, shown = false;
+const DIR_LABEL = { en: '한→영', ko: '영→한', self: '셀프 체크' };
 function startTest() {
   const week = +$('test-week').value, n = +$('test-count').value;
   const pool = [];
   D.cards.forEach((c, i) => { if (!week || c.week === week) pool.push(i); });
   if (!pool.length) return;
   dir = $('test-dir').value;
-  quiz = shuffle(pool).slice(0, n); qi = 0; correct = 0; answers = [];
+  quiz = shuffle(pool).slice(0, n); qi = 0; correct = 0; answers = []; shown = false;
   renderTest();
 }
 function renderTest() {
+  if (dir === 'self') return renderSelf();
   $('test-reader').innerHTML = `<div class="quiz-main"><div class="tiny">${qi + 1}/${quiz.length}문항 · 현재 정답 ${correct}개</div>
 <div class="progress"><div style="width:${Math.round(qi / quiz.length * 100)}%"></div></div>
 ${dir === 'ko'
@@ -214,18 +245,48 @@ ${dir === 'ko'
 <input class="field" id="answer" placeholder="한국어 뜻을 입력하세요" autocomplete="off" spellcheck="false">`
   : `<h2 style="margin:26px 0">${esc(D.cards[quiz[qi]].meaning)}</h2>
 <input class="field" id="answer" placeholder="영어 단어를 입력하세요" autocomplete="off" autocapitalize="off" spellcheck="false">`}
-<div class="actions" style="justify-content:center"><button class="btn" data-act="submit">정답 확인 · 다음</button><button class="btn alt" data-act="skip">모름 · 다음</button></div>
+<div class="actions" style="justify-content:center"><button class="btn" data-act="submit">정답 확인 · 다음</button><button class="btn alt" data-act="unsure">△ 헷갈림 · 다음</button><button class="btn alt" data-act="skip">모름 · 다음</button></div>
 <div class="tiny" style="margin-top:16px">답 입력 후 엔터를 누르면 다음 문제로 넘어가.</div></div>`;
   $('answer').focus();
 }
-function submitTest(skip) {
+// 셀프 체크: 영어 단어를 보고 뜻을 떠올린 뒤, 정답을 보고 스스로 ○(1점)·△(0.5점)·✗(0점)
+function renderSelf() {
+  const c = D.cards[quiz[qi]];
+  $('test-reader').innerHTML = `<div class="quiz-main"><div class="tiny">${qi + 1}/${quiz.length}문항 · 현재 ${correct}점</div>
+<div class="progress"><div style="width:${Math.round(qi / quiz.length * 100)}%"></div></div>
+<div class="word">${esc(c.w)}</div><div class="tiny">${c.pos ? esc(c.pos) + ' · ' : ''}<button class="btn alt" data-act="sayq">🔊</button></div>
+${shown ? `<h2 style="margin:18px 0 6px">${esc(c.meaning)}</h2><div class="tiny">${esc(c.gloss || '')}</div>
+<div class="actions selfmark"><button class="btn ok" data-act="self" data-v="2">○ 알았어</button><button class="btn mid" data-act="self" data-v="1">△ 헷갈려</button><button class="btn no" data-act="self" data-v="0">✗ 몰랐어</button></div>
+<div class="tiny kbd" style="margin-top:12px">키보드: 1 ○ · 2 △ · 3 ✗</div>`
+ : `<p class="muted">뜻을 떠올려 본 뒤 정답을 확인해.</p><div class="actions" style="justify-content:center"><button class="btn" data-act="show">정답 보기</button></div><div class="tiny kbd" style="margin-top:12px">키보드: 엔터 또는 스페이스</div>`}</div>`;
+}
+function submitSelf(v) {
+  const c = D.cards[quiz[qi]];
+  correct += v / 2;
+  if (v < 2) wrong.add(c.w);
+  answers.push({ word: c.w, meaning: c.meaning, input: '', ok: v === 2, unsure: v === 1 });
+  qi++; shown = false;
+  if (qi >= quiz.length) return finishTest();
+  persist(); renderSelf();
+}
+function renderSelfResult(rec) {
+  const miss = answers.filter(x => !x.ok), un = miss.filter(x => x.unsure).length;
+  const row = x => `<div class="why-item"><p><span class="tag ${x.unsure ? 'unsure' : 'typo'}">${x.unsure ? '△ 헷갈림' : '✗ 모름'}</span> <b>${esc(x.word)}</b> · ${esc(x.meaning)}</p>${whyBlock(x.word)}</div>`;
+  $('test-reader').innerHTML = `<div class="quiz-main"><div class="eyebrow">TEST COMPLETE · 셀프 체크</div><h1>${rec.score}점</h1>
+<p>${rec.count}문항 · ○ ${rec.count - miss.length}개 · △ ${un}개 · ✗ ${miss.length - un}개 <span class="muted">(△는 0.5점)</span></p>
+${miss.length ? '<p class="tiny">△·✗ 단어는 오답 목록에 들어가서 단어 카드의 \'오답만\'에서 다시 볼 수 있어.</p>' : '<p>전부 알았어요! 🎉</p>'}
+<div class="errors">${miss.map(row).join('')}</div>
+<button class="btn" data-act="start">다시 시험 보기</button></div>`;
+}
+function submitTest(skip, unsure = false) {
   const i = quiz[qi], c = D.cards[i];
   const input = skip ? '' : $('answer').value.trim();
   if (dir === 'ko') {
     const g = skip ? null : gradeKo(input, i), ok = !!g;
     const prevWrong = wrong.has(c.w);
     if (ok) correct++; else wrong.add(c.w);
-    answers.push({ word: c.w, meaning: c.meaning, input, ok, near: g === 'near', prevWrong });
+    if (unsure) wrong.add(c.w);
+    answers.push({ word: c.w, meaning: c.meaning, input, ok, near: g === 'near', prevWrong, unsure });
     qi++;
     if (qi >= quiz.length) return finishTest();
     persist(); return renderTest();
@@ -238,7 +299,8 @@ function submitTest(skip) {
   const typo = !ok && !other && !basic && parts.length === 1 ? typoOf(parts[0], i) : null;
   const viaSyn = ok && !parts.every(x => norm(x) === norm(c.w));
   if (ok) correct++; else wrong.add(c.w);
-  answers.push({ word: c.w, meaning: c.meaning, input, ok, typo, other, viaSyn, basic });
+  if (unsure) wrong.add(c.w);
+  answers.push({ word: c.w, meaning: c.meaning, input, ok, typo, other, viaSyn, basic, unsure });
   qi++;
   if (qi >= quiz.length) return finishTest();
   persist(); renderTest();
@@ -248,14 +310,15 @@ function finishTest() {
   const rec = { at: new Date().toISOString(), count: quiz.length, correct, score, week: +$('test-week').value, dir, errors: answers.filter(x => !x.ok) };
   hist = [...hist, rec].slice(-100); persist();
   if (dir === 'ko') { lastRec = rec; quiz = []; return renderKoResult(true); }
+  if (dir === 'self') { quiz = []; renderSelfResult(rec); return $('test-reader').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   const typos = rec.errors.filter(x => x.typo).length, basics = rec.errors.filter(x => x.basic).length, syns = answers.filter(x => x.viaSyn);
   const errRow = x => {
     const i = D.byWord.get(x.word.toLowerCase()), others = synInList(i).slice(0, 4);
-    return `<p><b>${esc(x.meaning)}</b><br>입력: ${esc(x.input || '(미입력)')}${x.basic ? ' <span class="tag basic">뜻은 맞음 · GRE 단어로 써보세요</span>' : ''}${x.typo ? ` <span class="tag typo">철자 오류 → ${esc(x.typo)}</span>` : ''}${x.other ? ` <span class="tag other">다른 단어: ${esc(x.other)} = ${esc(D.cards[D.byWord.get(x.other.toLowerCase())].meaning)}</span>` : ''}<br>정답: <b>${esc(x.word)}</b>${others.length ? ` <span class="muted">· 동의어도 정답: ${others.map(esc).join(', ')}</span>` : ''}</p>`;
+    return `<p><b>${esc(x.meaning)}</b><br>입력: ${esc(x.input || '(미입력)')}${x.basic ? ' <span class="tag basic">뜻은 맞음 · GRE 단어로 써보세요</span>' : ''}${x.typo ? ` <span class="tag typo">철자 오류 → ${esc(x.typo)}</span>` : ''}${x.other ? ` <span class="tag other">다른 단어: ${esc(x.other)} = ${esc(D.cards[D.byWord.get(x.other.toLowerCase())].meaning)}</span>` : ''}<br>정답: <b>${esc(x.word)}</b>${others.length ? ` <span class="muted">· 동의어도 정답: ${others.map(esc).join(', ')}</span>` : ''}${x.unsure ? ' <span class="tag unsure">△ 헷갈림</span>' : ''}</p>${whyBlock(x.word)}`;
   };
   $('test-reader').innerHTML = `<div class="quiz-main"><div class="eyebrow">TEST COMPLETE</div><h1>${score}점</h1><p>${quiz.length}문항 중 ${correct}개 정답${typos ? ` · 철자만 틀린 문제 ${typos}개` : ''}${basics ? ` · 쉬운 단어로 쓴 문제 ${basics}개` : ''}</p>
 ${syns.length ? `<p class="tiny">동의어로 맞힌 문제: ${syns.map(x => `${esc(x.input)} (= ${esc(x.word)})`).join(', ')}</p>` : ''}
-<div class="errors">${rec.errors.map(errRow).join('')}</div>
+<div class="errors">${answers.filter(x => !x.ok || x.unsure).map(errRow).join('')}</div>
 <button class="btn" data-act="start">다시 시험 보기</button></div>`;
   quiz = [];
   $('test-reader').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -264,11 +327,11 @@ ${syns.length ? `<p class="tiny">동의어로 맞힌 문제: ${syns.map(x => `${
 // 영→한 결과: 자동 채점이 놓친 답은 '맞은 걸로'로 바로잡을 수 있음
 function renderKoResult(scroll) {
   const rec = lastRec, near = answers.filter(x => x.ok && x.near);
-  const errRow = (x, k) => `<p><b>${esc(x.word)}</b><br>입력: ${esc(x.input || '(미입력)')}${x.input ? ` <button class="btn alt tag" data-act="override" data-i="${k}">맞은 걸로</button>` : ''}<br>정답: <b>${esc(x.meaning)}</b></p>`;
+  const errRow = (x, k) => `<p><b>${esc(x.word)}</b>${x.unsure ? ' <span class="tag unsure">△ 헷갈림</span>' : ''}<br>입력: ${esc(x.input || '(미입력)')}${x.input && !x.ok ? ` <button class="btn alt tag" data-act="override" data-i="${k}">맞은 걸로</button>` : ''}<br>정답: <b>${esc(x.meaning)}</b></p>${whyBlock(x.word)}`;
   $('test-reader').innerHTML = `<div class="quiz-main"><div class="eyebrow">TEST COMPLETE · 영→한</div><h1>${rec.score}점</h1><p>${rec.count}문항 중 ${rec.correct}개 정답</p>
 ${near.length ? `<p class="tiny">비슷한 표현으로 맞힌 문제: ${near.map(x => `${esc(x.word)} → ${esc(x.input)} (사전 뜻: ${esc(x.meaning)})`).join(' · ')}</p>` : ''}
 ${rec.errors.length ? '<p class="tiny">뜻은 맞는데 표현이 달라 오답 처리됐다면 \'맞은 걸로\'를 누르면 점수에 반영돼.</p>' : ''}
-<div class="errors">${answers.map((x, k) => x.ok ? '' : errRow(x, k)).join('')}</div>
+<div class="errors">${answers.map((x, k) => x.ok && !x.unsure ? '' : errRow(x, k)).join('')}</div>
 <button class="btn" data-act="start">다시 시험 보기</button></div>`;
   if (scroll) $('test-reader').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
@@ -322,6 +385,7 @@ const ACTIONS = {
   login, logout: () => logout(),
   start: startTest, submit: () => submitTest(false), skip: () => submitTest(true),
   sayq: () => say(D.cards[quiz[qi]].w), override: b => overrideKo(+b.dataset.i),
+  unsure: () => submitTest(false, true), show: () => { shown = true; renderSelf(); }, self: b => submitSelf(+b.dataset.v),
 };
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-tab],[data-act],[data-word]');
@@ -333,6 +397,12 @@ document.addEventListener('click', e => {
 // 한글 입력 중(조합 중) 엔터는 무시: 크롬에서 엔터가 두 번 처리돼 다음 문제가 빈칸으로 넘어가는 것 방지
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'login-pw') login(); });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'answer' && !e.isComposing && e.keyCode !== 229) submitTest(false); });
+// 셀프 체크 키보드: 엔터·스페이스 = 정답 보기, 1·2·3 = ○·△·✗
+document.addEventListener('keydown', e => {
+  if (dir !== 'self' || !quiz.length || qi >= quiz.length || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  if (!shown && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); shown = true; renderSelf(); }
+  else if (shown && ['1', '2', '3'].includes(e.key)) submitSelf(2 - (+e.key - 1));
+});
 
 /* ---------- 시작 ---------- */
 (async function init() {

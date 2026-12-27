@@ -92,3 +92,16 @@ h3{font-size:1.22rem}
   .cardnav.first{margin-top:12px}
   .cardnav{margin-top:8px}
 }
+
+/* 자세한 설명 · 셀프 체크 */
+.tag.unsure{background:#fff7d6;color:#8a6500}
+.why{margin:6px 0 18px;border-left:3px solid #e4e0d6;padding-left:12px}
+.why summary{cursor:pointer;font-size:.85rem;color:#777;margin-bottom:4px}
+.why-body{margin-top:4px;font-size:.93rem;line-height:1.55}
+.why-body p{margin:0 0 7px}
+.why-item{border-top:1px solid #eee;padding-top:12px;margin-top:12px}
+.selfmark{justify-content:center;gap:8px;margin-top:16px}
+.selfmark .btn.ok{background:#1f7a3a;color:#fff}
+.selfmark .btn.mid{background:#d9a400;color:#fff}
+.selfmark .btn.no{background:#b64b1c;color:#fff}
+@media (max-width:780px){.kbd{display:none}}

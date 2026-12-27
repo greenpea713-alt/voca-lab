@@ -6009,7 +6009,10 @@
         "meek",
         "shy",
         "mild"
-      ]
+      ],
+      "note": "얌전하고 새침한. 어원 meur(성숙한, 라틴어 maturus). 생김새가 비슷한 immure(가두다), inure(익숙하게 하다)와 어원이 다름.",
+      "ex2": "She gave a demure smile.",
+      "ko2": "그녀는 수줍게 미소 지었다."
     },
     {
       "w": "meek",
@@ -16178,7 +16181,10 @@
       "combo": "defray the cost/expenses 비용을 부담하다· help defray 비용 부담을 덜어 주다",
       "etym": "고대 프랑스어 deffroier(비용을 치르다, frai 비용). 비용을 대다.",
       "week": 13,
-      "syn": []
+      "syn": [],
+      "note": "격식 있는 말. 목적어는 거의 늘 cost(s)나 expenses. 'help defray the cost'가 가장 흔한 형태.",
+      "ex2": "The grant will help defray travel expenses for experts.",
+      "ko2": "이 지원금은 전문가 여비를 충당하는 데 쓰인다."
     },
     {
       "w": "disburse",
@@ -16325,7 +16331,10 @@
         "imperil",
         "endanger",
         "threaten"
-      ]
+      ],
+      "note": "핵심은 '위험에 빠뜨리다'. ruin(망치다)은 이미 망가뜨린 것, jeopardize는 망가질 위험에 놓이게 한 것.",
+      "ex2": "Delays could jeopardize the project's financing.",
+      "ko2": "지연되면 사업의 자금 조달이 위태로워질 수 있다."
     },
     {
       "w": "imperil",
@@ -16452,7 +16461,10 @@
         "hedge",
         "protect",
         "shield"
-      ]
+      ],
+      "note": "충격을 흡수하는 것(명사)·흡수하다(동사). a buffer against(~에 대한 완충), buffer stock(비축 재고).",
+      "ex2": "Reserves act as a buffer against price shocks.",
+      "ko2": "준비금은 가격 충격에 대한 완충 역할을 한다."
     },
     {
       "w": "safeguard",
@@ -16490,7 +16502,10 @@
         "hedge",
         "protect",
         "shield"
-      ]
+      ],
+      "note": "'insulate A from B(B로부터 A를 보호하다)' 형태로 자주 씀. 전선·건물의 단열·절연에도 씀.",
+      "ex2": "Long-term contracts insulate developers from price swings.",
+      "ko2": "장기 계약은 개발사를 가격 변동으로부터 보호한다."
     },
     {
       "w": "hedge",
@@ -16575,7 +16590,10 @@
       "syn": [
         "forecast",
         "prediction"
-      ]
+      ],
+      "note": "diagnosis는 지금 무엇이 문제인지(진단), prognosis는 앞으로 어떻게 될지(예후·전망). 경제 전망에도 씀. '예언'은 prophecy.",
+      "ex2": "The prognosis for the solar market after 2027 is uncertain.",
+      "ko2": "2027년 이후 태양광 시장 전망은 불확실하다."
     },
     {
       "w": "provident",
@@ -16590,7 +16608,10 @@
       "week": 13,
       "syn": [
         "farsighted"
-      ]
+      ],
+      "note": "주로 돈·저축·자원 관리에 씀. 반대말 improvident. provide, providence와 같은 뿌리(pro 앞 + videre 보다).",
+      "ex2": "Singapore's Central Provident Fund is a mandatory savings scheme.",
+      "ko2": "싱가포르 중앙적립기금은 의무 저축 제도다."
     },
     {
       "w": "improvident",
@@ -16607,7 +16628,10 @@
         "myopic",
         "shortsighted",
         "imprudent"
-      ]
+      ],
+      "note": "앞날을 대비하지 않고 쓰는 것. 'improvident lending(무분별한 대출)'처럼 금융 기사에 나옴. 반대말 provident.",
+      "ex2": "Improvident lending fueled the 2008 crisis.",
+      "ko2": "무분별한 대출이 2008년 위기를 키웠다."
     },
     {
       "w": "myopic",
@@ -16624,7 +16648,10 @@
         "improvident",
         "shortsighted",
         "imprudent"
-      ]
+      ],
+      "note": "원래 의학 용어 '근시의'지만 '근시안적인'으로 더 많이 씀. a myopic focus on quarterly earnings(분기 실적에만 매달림). blinkered와 비교: myopic은 시간, blinkered는 시야.",
+      "ex2": "A myopic focus on quarterly earnings hurts long-term investment.",
+      "ko2": "분기 실적에만 매달리면 장기 투자가 손상된다."
     },
     {
       "w": "equitable",
@@ -16751,7 +16778,10 @@
         "biased",
         "onesided",
         "prejudiced"
-      ]
+      ],
+      "note": "당파적인(형용사), 한쪽 편 지지자(명사). bipartisan은 '초당적인'.",
+      "ex2": "The bill passed with bipartisan support despite partisan rhetoric.",
+      "ko2": "당파적 발언에도 그 법안은 초당적 지지로 통과됐다."
     },
     {
       "w": "biased",
@@ -16819,7 +16849,10 @@
       "week": 13,
       "syn": [
         "sweeping"
-      ]
+      ],
+      "note": "영향·결과가 넓게 미치는. far-reaching consequences/implications/reforms가 대표 형태.",
+      "ex2": "The ruling has far-reaching implications for the industry.",
+      "ko2": "그 판결은 업계 전반에 광범위한 영향을 준다."
     },
     {
       "w": "seminal",
@@ -16836,7 +16869,10 @@
         "landmark",
         "influential",
         "groundbreaking"
-      ]
+      ],
+      "note": "논문·책·연구에 거의 정해진 표현처럼 붙음(a seminal paper/work/study). 이후 연구의 출발점이 됐다는 뜻.",
+      "ex2": "Akerlof's seminal 1970 paper launched the economics of information.",
+      "ko2": "애컬로프의 1970년 논문이 정보경제학을 열었다."
     },
     {
       "w": "landmark",
@@ -16889,7 +16925,10 @@
         "bonanza",
         "blessing",
         "godsend"
-      ]
+      ],
+      "note": "어떤 상황을 크게 좋게 만들어 주는 혜택. 'a boon to/for 누구' 형태로 자주 씀. bonanza는 '큰돈', boon은 '도움'.",
+      "ex2": "The transferability rule was a boon for small developers.",
+      "ko2": "양도 규정은 소규모 개발사에 큰 혜택이었다."
     },
     {
       "w": "windfall",
@@ -16925,7 +16964,10 @@
         "windfall",
         "blessing",
         "godsend"
-      ]
+      ],
+      "note": "갑자기 크게 이익이 나는 것. boon은 '도움', bonanza는 '큰돈'.",
+      "ex2": "The IRA was a bonanza for battery manufacturers.",
+      "ko2": "IRA는 배터리 제조사들에게 노다지였다."
     },
     {
       "w": "boondoggle",
@@ -16938,7 +16980,10 @@
       "combo": "government boondoggle 정부의 예산 낭비 사업· expensive boondoggle 값비싼 헛사업",
       "etym": "1930년대 미국 보이스카우트의 가죽 끈 공예품(쓸모없는 일거리). 예산 낭비 사업.",
       "week": 13,
-      "syn": []
+      "syn": [],
+      "note": "정부·공공 사업 비판에 자주 쓰는 구어적 표현. government boondoggle.",
+      "ex2": "The new stadium was a taxpayer-funded boondoggle.",
+      "ko2": "새 경기장은 세금으로 지은 헛사업이었다."
     },
     {
       "w": "debacle",
@@ -16991,7 +17036,10 @@
         "cataclysm",
         "disaster",
         "catastrophe"
-      ]
+      ],
+      "note": "피해와 고통이 큰 사건. disaster와 비슷하지만 조금 더 문어적. 곤경의 크기: predicament < quagmire < calamity.",
+      "ex2": "The famine was a humanitarian calamity.",
+      "ko2": "그 기근은 인도적 참사였다."
     },
     {
       "w": "cataclysm",
@@ -17008,7 +17056,10 @@
         "calamity",
         "disaster",
         "catastrophe"
-      ]
+      ],
+      "note": "기존 질서를 뒤엎은 격변. 문어적이라 역사 서술에 잘 어울림(the cataclysm of 1914). 코로나 같은 위기에는 crisis, catastrophe가 더 흔함. 형용사 cataclysmic은 기사에도 자주 나옴.",
+      "ex2": "The war was a cataclysm that redrew the map of Europe.",
+      "ko2": "그 전쟁은 유럽 지도를 다시 그린 대격변이었다."
     },
     {
       "w": "quagmire",
@@ -17026,7 +17077,10 @@
         "plight",
         "dilemma",
         "difficulty"
-      ]
+      ],
+      "note": "빠져나오려 할수록 깊어지고 길어지는 상황. 베트남전을 'the Vietnam quagmire'라고 부름. 동사 mire도 같이: mired in debt(빚더미에 빠진). 'bureaucratic quagmire'는 서류·승인 절차에 묶여 일이 오래 진척되지 않는 상황.",
+      "ex2": "The permit process became a bureaucratic quagmire.",
+      "ko2": "인허가 절차가 관료적 수렁이 됐다."
     },
     {
       "w": "predicament",
@@ -17044,7 +17098,10 @@
         "plight",
         "dilemma",
         "difficulty"
-      ]
+      ],
+      "note": "어떻게 해야 할지 모르는 난처한 처지. 선택이 어렵다는 데 초점. quagmire는 빠져나오려 할수록 깊어지는 장기 수렁.",
+      "ex2": "Loss-making firms are in a predicament: they earn credits they cannot use.",
+      "ko2": "적자기업은 쓸 수 없는 공제를 쌓는 곤경에 처해 있다."
     },
     {
       "w": "plight",
@@ -23461,7 +23518,10 @@
         "unforeseeable",
         "unknowable",
         "inscrutable"
-      ]
+      ],
+      "note": "'예상치 못한(unexpected)'과 다름. unexpected는 일이 벌어진 뒤에 보니 예상 밖, imponderable은 판단하는 시점에 이미 계산할 수 없는 것. 복수 명사로 자주 씀: too many imponderables.",
+      "ex2": "There are too many imponderables to forecast demand.",
+      "ko2": "수요를 예측하기엔 가늠할 수 없는 변수가 너무 많다."
     },
     {
       "w": "demonstrative",
@@ -25187,7 +25247,10 @@
         "discontented",
         "alienated",
         "disloyal"
-      ]
+      ],
+      "note": "affect(영향)와 관계없음. dissatisfied는 단순 불만족, disaffected는 조직·체제에 등을 돌린 것. disaffected voters/youth/employees.",
+      "ex2": "Disaffected voters turned to populist parties.",
+      "ko2": "등 돌린 유권자들이 포퓰리즘 정당으로 갔다."
     },
     {
       "w": "amuck",
@@ -27130,7 +27193,10 @@
         "accustom",
         "harden",
         "season"
-      ]
+      ],
+      "note": "'be inured to 고난(~에 단련된, 무뎌진)' 형태로 거의 씀. immure·demure와 헷갈리기 쉬움.",
+      "ex2": "Years of crises had inured them to bad news.",
+      "ko2": "수년간의 위기로 그들은 나쁜 소식에 무뎌졌다."
     },
     {
       "w": "enervate",
@@ -28389,7 +28455,10 @@
         "refined",
         "elegant",
         "polite"
-      ]
+      ],
+      "note": "품위 있는, 또는 고상한 척하는(약간 비꼬는 뉘앙스도 있음). gentle(부드러운)과 어원은 같지만 뜻이 갈라짐.",
+      "ex2": "They lived in genteel poverty, keeping up appearances.",
+      "ko2": "그들은 체면을 지키며 가난하지만 품위 있게 살았다."
     },
     {
       "w": "parochial",
@@ -28427,7 +28496,10 @@
         "verve",
         "style",
         "elan"
-      ]
+      ],
+      "note": "자신감만이 아니라 '멋지게, 화려하게 해내는' 당당함. 'with panache' 형태로 자주 씀.",
+      "ex2": "She handled the tough questions with panache.",
+      "ko2": "그녀는 까다로운 질문을 멋지게 받아넘겼다."
     },
     {
       "w": "rakish",
@@ -28613,7 +28685,10 @@
         "unattractive",
         "ordinary",
         "homely"
-      ]
+      ],
+      "note": "prepossessing은 '인상이 좋은, 호감을 주는'. 실제로는 un-이 붙은 쪽이 훨씬 자주 쓰이고, 뒤에 '그런데 안은 훌륭하다'는 반전이 자주 따라옴.",
+      "ex2": "The restaurant's unprepossessing exterior hides an excellent kitchen.",
+      "ko2": "그 식당은 볼품없는 겉모습과 달리 음식이 훌륭하다."
     },
     {
       "w": "parvenu",
@@ -28885,7 +28960,10 @@
         "frivolous",
         "glib",
         "irreverent"
-      ]
+      ],
+      "note": "진지해야 할 때 가볍게 구는 것. '마음을 쉽게 바꾸는'은 fickle·capricious. a flippant remark(경솔한 말).",
+      "ex2": "His flippant reply to a serious question upset the panel.",
+      "ko2": "진지한 질문에 가볍게 답해서 패널이 언짢아했다."
     },
     {
       "w": "idiosyncrasy",
@@ -29416,7 +29494,10 @@
         "open",
         "candid",
         "communicative"
-      ]
+      ],
+      "note": "두 가지 뜻: ① 다가오는(forthcoming report) ② (정보를) 기꺼이 주는, 솔직한(be forthcoming about). 부정문으로 자주 씀: not forthcoming.",
+      "ex2": "Officials were not forthcoming about the budget.",
+      "ko2": "관계자들은 예산에 대해 말을 아꼈다."
     },
     {
       "w": "jargon",
@@ -31145,7 +31226,10 @@
         "insular",
         "biased",
         "prejudiced"
-      ]
+      ],
+      "note": "다른 관점을 보지 않는 편협함. myopic은 장기 결과를 못 보는 것(시간), blinkered는 다른 관점을 안 보는 것(시야).",
+      "ex2": "The committee took a blinkered approach, ignoring local input.",
+      "ko2": "위원회는 현지 의견을 무시한 채 편협하게 접근했다."
     },
     {
       "w": "disabuse",
@@ -31362,7 +31446,10 @@
         "colossus",
         "leviathan",
         "giant"
-      ]
+      ],
+      "note": "뉴스·경제 기사에 자주 나옴. a tech juggernaut(거대 기술기업), a box-office juggernaut(흥행 독주작).",
+      "ex2": "China's EV juggernaut is reshaping global auto markets.",
+      "ko2": "중국 전기차의 거침없는 확장이 세계 자동차 시장을 바꾸고 있다."
     },
     {
       "w": "impervious",
@@ -33050,7 +33137,10 @@
         "confine",
         "imprison",
         "incarcerate"
-      ]
+      ],
+      "note": "in + murus(벽) → 벽 안에 가두다. mural(벽화)과 같은 뿌리. 비슷하게 생긴 demure(얌전한), inure(익숙하게 하다)와는 어원이 다름.",
+      "ex2": "He immured himself in his study to finish the book.",
+      "ko2": "그는 책을 끝내려고 서재에 틀어박혔다."
     },
     {
       "w": "tirade",
