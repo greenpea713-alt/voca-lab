@@ -134,6 +134,8 @@ function gradeKo(input, i) {
 /* ---------- 자세한 설명 (틀리거나 헷갈린 단어) ---------- */
 // 철자가 비슷한 단어: immure ↔ demure ↔ inure 처럼 헷갈리기 쉬운 것 (짧은 단어는 1글자, 나머지는 2글자 차이까지)
 const LIKE = new Map();
+// 강세 표기: 대문자 음절(강세)을 파랗게
+const stHTML = c => c.st ? `<span class="st">[${esc(c.st).split(/([- ·]+)/).map(x => /[A-Z]/.test(x) && x === x.toUpperCase() ? `<b>${x}</b>` : x).join('')}]</span>` : '';
 function lookalikes(i) {
   if (LIKE.has(i)) return LIKE.get(i);
   const a = norm(D.cards[i].w), lim = a.length <= 4 ? 1 : 2, out = [];
@@ -154,7 +156,7 @@ function likeRow(i) {
 function detailHTML(i) {
   const c = D.cards[i], row = (l, v) => v ? `<p><strong>${l}</strong> ${esc(v)}</p>` : '';
   const ex = (e, k) => e ? `<p>${esc(e)}${k ? `<br><span class="muted">${esc(k)}</span>` : ''}</p>` : '';
-  return `<div class="detail why-body"><p><strong>${esc(c.w)}</strong> <span class="muted">${esc(c.pron || '')}${c.pos ? ' · ' + esc(c.pos) : ''}</span></p>
+  return `<div class="detail why-body"><p><strong>${esc(c.w)}</strong> ${stHTML(c)} <span class="muted">${esc(c.pron || '')}${c.pos ? ' · ' + esc(c.pos) : ''}</span></p>
 ${row('뜻', c.meaning + (c.gloss ? ` (${c.gloss})` : ''))}${row('어원', c.etym)}${row('뉘앙스', c.note)}${c.vs ? `<p><strong>뭐가 다른지</strong></p><ul class="vs">${c.vs.split(' · ').map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
 ${c.ex || c.ex2 ? '<p><strong>예문</strong></p>' : ''}${ex(c.ex, c.ko)}${ex(c.ex2, c.ko2)}
 ${row('자주 쓰는 표현', c.combo)}${row('동의어', (c.syn || []).join(', '))}${likeRow(i)}</div>`;
@@ -184,9 +186,9 @@ function listCard(i) {
   const c = D.cards[i], k = known.has(c.w), x = wrong.has(c.w);
   return `<article class="lcard${k ? ' known' : ''}${x ? ' wrong' : ''}" data-i="${i}">
 <div class="lhead"><div class="lword">${esc(c.w)}</div><span class="chip">WEEK ${c.week}</span></div>
-<div class="lpron"><button class="spk" data-act="sayw" data-w="${esc(c.w)}" aria-label="발음 듣기">🔊</button><span>${esc(c.pron || '')}${c.pos ? ' · ' + esc(c.pos) : ''}</span></div>
+<div class="lpron"><button class="spk" data-act="sayw" data-w="${esc(c.w)}" aria-label="발음 듣기">🔊</button>${stHTML(c)}<span>${esc(c.pron || '')}${c.pos ? ' · ' + esc(c.pos) : ''}</span></div>
 <div class="lmean">${esc(c.meaning)}${c.gloss ? ` <span class="muted">(${esc(c.gloss)})</span>` : ''}</div>
-${detailHTML(i).replace(/<p><strong>[^<]*<\/strong> <span class="muted">[^<]*<\/span><\/p>\n?/, '').replace(/<p><strong>뜻<\/strong>[^\n]*?<\/p>/, '')}
+${detailHTML(i).replace(/<p><strong>[^<]*<\/strong>.*?<\/p>\n/, '').replace(/<p><strong>뜻<\/strong>[^\n]*?<\/p>/, '')}
 <div class="lmark"><button class="btn alt${x ? ' on' : ''}" data-act="lmark" data-v="0">다시 볼래요</button><button class="btn${k ? ' on' : ' alt'}" data-act="lmark" data-v="1">✓ 외웠어요</button></div>
 </article>`;
 }
@@ -236,6 +238,7 @@ function renderCard() {
   $('card-stat').textContent = `${idx + 1} / ${indices.length} · 외운 단어 ${known.size}개 · 오답 ${wrong.size}개`;
   const row = (label, v) => v ? `<p><strong>${label}</strong> ${esc(v)}</p>` : '';
   $('card-reader').innerHTML = `<div class="quiz-main"><span class="chip">WEEK ${c.week}</span><div class="word">${esc(c.w)}</div>
+<div class="flipst">${stHTML(c)}</div>
 <button class="btn alt" data-act="say">🔊 발음 듣기</button>
 ${reveal ? detailHTML(indices[idx])
  : '<p class="muted">뜻과 예문을 떠올려 봐.</p>'}
@@ -418,8 +421,52 @@ async function importBackup(file) {
 }
 
 /* ---------- 발음 ---------- */
+// 발음 듣기
+// - 크롬: cancel() 직후 바로 speak()하면 무시되는 경우가 있어 잠깐 쉬고 말함
+// - iOS/크롬: 말하던 엔진이 '일시정지'에 걸려 있으면 resume()
+// - 말하는 중인 문장 객체를 전역에 붙잡아 둬야 중간에 끊기지 않음(브라우저 버그)
+// - 목소리 목록은 늦게 도착하므로 미리 불러 두고 영어(미국) 목소리를 고름
+let VOICE = null, UTTER = null;
+function pickVoice() {
+  try {
+    const vs = speechSynthesis.getVoices();
+    VOICE = vs.find(v => /en-US/i.test(v.lang) && /Samantha|Ava|Allison|Google US English|Aria|Jenny/i.test(v.name))
+      || vs.find(v => /en-US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
+  } catch {}
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 function say(t) {
-  try { if (!('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .9; speechSynthesis.speak(u); } catch {}
+  if (!('speechSynthesis' in window)) { sayFallback(t); return; }
+  try {
+    const go = () => {
+      if (!VOICE) pickVoice();
+      UTTER = new SpeechSynthesisUtterance(t);
+      UTTER.lang = 'en-US'; UTTER.rate = .85; UTTER.volume = 1;
+      if (VOICE) UTTER.voice = VOICE;
+      let started = false;
+      UTTER.onstart = () => { started = true; };
+      UTTER.onerror = () => { if (!started) sayFallback(t); };
+      speechSynthesis.resume();
+      speechSynthesis.speak(UTTER);
+      // 1.2초 안에 시작을 못 하면(엔진이 멈춘 경우) 다시 한 번 깨워서 시도
+      setTimeout(() => { if (!started && !speechSynthesis.speaking) { speechSynthesis.cancel(); speechSynthesis.resume(); speechSynthesis.speak(UTTER); } }, 1200);
+    };
+    if (speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); setTimeout(go, 80); } else go();
+  } catch { sayFallback(t); }
+}
+// 음성 합성이 없거나 실패하면 사전 녹음 음성(dictionaryapi.dev)을 재생
+const AUDIO = new Map();
+async function sayFallback(t) {
+  try {
+    let url = AUDIO.get(t);
+    if (url === undefined) {
+      const r = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/' + encodeURIComponent(t));
+      const j = r.ok ? await r.json() : [];
+      url = (j.flatMap(e => e.phonetics || []).map(p => p.audio).filter(Boolean).sort((a, b) => /-us\./.test(b) - /-us\./.test(a))[0]) || '';
+      AUDIO.set(t, url);
+    }
+    if (url) new Audio(url).play();
+  } catch {}
 }
 
 /* ---------- 이벤트 (한 곳에서 위임 처리) ---------- */

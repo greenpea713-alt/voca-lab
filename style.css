@@ -139,3 +139,9 @@ body.listview #cards .progress{display:none}
 }
 @media (prefers-reduced-motion:reduce){.lcard{animation:none}}
 #card-list{max-width:880px}
+
+/* 강세 표기 */
+.st{font-family:ui-monospace,'SF Mono',Menlo,monospace;font-size:.88em;letter-spacing:0;color:var(--sub)}
+.st b{color:var(--blue);font-weight:800}
+.flipst{margin:0 0 10px;font-size:1.05rem}
+.lpron .st{font-size:.92rem}
