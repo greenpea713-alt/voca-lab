@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRE Vocab Lab 노트북판</title>
+<meta name="claude:search" content="GRE 단어를 노트북에서 공부하는 페이지. 주차별 시험지에 뜻을 직접 입력해 한 번에 채점하고, 단어 카드에서 어원·뉘앙스·비교·예문을 보며 직접 예문을 쓰면 Claude가 고쳐 주고 질문에 답한다. 단어장, 시험지, 영어 작문 코치를 합친 학습 도구.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+KR:wght@400;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e9f3ee);--mute:light-dark(#62656e,#9fb0a8);--line:light-dark(#e6e8ec,#1f3029);--mist:light-dark(#eafaf2,#0e2219);--g:#00a862;--gd:light-dark(#007a47,#3ad08f);--warn:light-dark(#b7791f,#f0b950);--bad:light-dark(#c2410c,#ff8a5c);--card:light-dark(#fff,#0b1a13)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk","Noto Sans KR",sans-serif;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;padding:9px 15px;background:var(--g);color:#fff;font-weight:600;min-height:40px}
+button.alt{background:var(--mist);color:var(--ink)}button.ghost{background:none;color:var(--gd);padding:6px 8px;min-height:0}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--g);outline-offset:1px}
+input,select,textarea{border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:var(--card);font-size:16px}
+textarea{width:100%;resize:vertical;min-height:70px}
+.det p{margin:0 0 8px}.vs{margin:0 0 10px;padding-left:18px}.vs li{margin:0 0 3px}a{color:var(--gd)}
+.muted{color:var(--mute)}.tiny{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--g);color:#fff}
+.top{max-width:1400px;margin:auto;padding:14px 24px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.top h1{font-size:24px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:transparent;color:#fff;border:1px solid #ffffff66}
+nav button.on{background:#fff;color:#007a47}
+.sync{margin-inline-start:auto;font-size:13px;opacity:.9}
+main{max-width:1400px;margin:auto;padding:20px 24px 60px}
+.view{display:none}.view.on{display:block}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:24px;align-items:start}
+.side{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;background:var(--mist);border-radius:16px;padding:18px 20px}
+@media(max-width:1000px){.split{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}}
+</style>
+<header><div class="top">
+  <h1>GRE Vocab Lab · 노트북판</h1>
+  <nav id="nav"><button data-v="sheet" class="on">시험지</button><button data-v="cards">단어 카드</button><button data-v="notes">내 예문·질문</button><button data-v="hist">기록</button></nav>
+  <span class="sync" id="sync">불러오는 중…</span>
+</div></header>
+
+<main>
+<style>
+.sheet-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.sheet-head h2{font-size:34px}
+.score{font-family:"Space Grotesk";font-size:44px;color:var(--gd);line-height:1}
+.rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+@media(max-width:700px){.rows{grid-template-columns:minmax(0,1fr)}}
+.row{display:grid;grid-template-columns:30px minmax(0,150px) minmax(0,1fr) 40px;gap:8px;align-items:center;padding:5px 6px;border-bottom:1px solid var(--line);border-radius:8px}
+.row.sel{background:var(--mist)}
+.row .n{font-size:12px;color:var(--mute);text-align:end}
+.row .w{font-weight:600;overflow-wrap:anywhere;cursor:pointer}
+.row.en{grid-template-columns:30px minmax(0,1fr) minmax(0,170px) 40px}
+.row.en .w{font-weight:400;font-size:14px}
+.row input{padding:5px 9px;min-height:36px}
+.mk{width:36px;height:36px;padding:0;border-radius:50%;background:var(--mist);color:var(--mute);font-size:17px;min-height:0}
+.mk.m2{background:var(--g);color:#fff}.mk.m1{background:var(--warn);color:#fff}.mk.m0{background:var(--bad);color:#fff}
+.row .hint{grid-column:3/5;font-size:12px;color:var(--mute);margin-top:-3px}
+.sum{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--mist);border-radius:14px;padding:12px 16px;margin:14px 0}
+</style>
+<section class="view on" id="v-sheet">
+  <div class="bar">
+    <select id="sheet-key" aria-label="시험지"></select>
+    <select id="sheet-dir" aria-label="방향"><option value="ko">영어 → 뜻</option><option value="en">뜻 → 영어</option></select>
+    <label class="tiny"><input type="checkbox" id="sheet-shuf"> 순서 섞기</label>
+    <button class="alt" id="sheet-new">새 시험지</button>
+    <span class="tiny">엔터 = 다음 칸 · 답 끝에 <b>?</b>를 붙이면 헷갈림(△)으로 채점</span>
+  </div>
+  <div class="split">
+    <div>
+      <div class="sheet-head"><div><h2 id="sheet-title">시험지</h2><div class="tiny" id="sheet-sub"></div></div><div class="score" id="sheet-score"></div></div>
+      <div id="sheet-sum"></div>
+      <div class="rows" id="sheet-rows"></div>
+      <div class="bar" style="margin-top:18px"><button id="sheet-grade">채점하기</button><button class="alt" id="sheet-onlymiss" hidden>틀린 것만 보기</button><span class="tiny">채점 뒤 ○△✗ 동그라미를 누르면 직접 바꿀 수 있어요.</span></div>
+    </div>
+    <aside class="side" id="sheet-side"><p class="muted">단어를 누르면 여기에 자세한 설명, 내 예문, 질문 칸이 나와요.</p></aside>
+  </div>
+</section>
+
+<style>
+.cardbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.cw{font-family:"Space Grotesk";font-size:52px;line-height:1.05;margin:8px 0 4px;overflow-wrap:anywhere}
+.chip{display:inline-block;background:var(--mist);color:var(--gd);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600}
+.cnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.prog{height:5px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 14px}.prog div{height:100%;background:var(--g)}
+</style>
+<section class="view" id="v-cards">
+  <div class="bar">
+    <select id="card-week" aria-label="주차"></select>
+    <select id="card-mode" aria-label="범위"><option value="all">전체</option><option value="wrong">오답·헷갈림만</option><option value="unknown">아직 안 외운 단어</option></select>
+    <input id="card-q" placeholder="단어·뜻 검색" style="width:200px">
+    <span class="tiny">← → 이동 · 스페이스 해설</span>
+  </div>
+  <div class="split">
+    <div>
+      <div class="tiny" id="card-stat"></div><div class="prog"><div id="card-prog"></div></div>
+      <div class="cardbox" id="card-main"></div>
+      <div id="card-practice" style="margin-top:18px"></div>
+    </div>
+    <aside class="side" id="card-side"></aside>
+  </div>
+</section>
+
+<style>
+.note{border-top:1px solid var(--line);padding:14px 0}
+.note h3{font-size:20px;margin-bottom:6px}
+.fb{background:var(--mist);border-radius:12px;padding:10px 14px;margin-top:8px;font-size:15px}
+.fb b{color:var(--gd)}
+.script{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:12px;white-space:pre-wrap}
+</style>
+<section class="view" id="v-notes">
+  <div class="split">
+    <div>
+      <h2 style="font-size:30px;margin-bottom:6px">내가 쓴 예문</h2>
+      <p class="tiny">단어 카드나 시험지 옆 칸에서 쓴 예문이 모두 모여요. Claude가 고친 문장과 '말하듯' 버전이 같이 저장돼요.</p>
+      <div id="notes-sents"></div>
+    </div>
+    <aside class="side">
+      <h3 style="font-size:22px">말하기 스크립트 만들기</h3>
+      <p class="tiny">내 예문에 쓴 단어들로 회의·발표에서 말하듯 이어지는 영어 문단을 만들어요.</p>
+      <input id="scr-topic" placeholder="주제 (선택) 예: 개발협력 사업 소개" style="width:100%;margin:6px 0">
+      <div class="bar"><select id="scr-n"><option value="8">최근 예문 8개</option><option value="15">최근 15개</option><option value="30">최근 30개</option></select><button id="scr-go">만들기</button></div>
+      <div id="scr-out"></div>
+      <h3 style="font-size:22px;margin-top:22px">질문·메모 모음</h3>
+      <div id="notes-memos"></div>
+    </aside>
+  </div>
+</section>
+
+<style>
+.hrow{display:grid;grid-template-columns:170px minmax(0,1fr) 70px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.hbar{height:12px;background:var(--line);border-radius:9px;overflow:hidden}.hbar div{height:100%;background:var(--g)}
+</style>
+<section class="view" id="v-hist">
+  <div class="split">
+    <div><h2 style="font-size:30px;margin-bottom:12px">시험 기록</h2><div id="hist-list"></div></div>
+    <aside class="side">
+      <h3 style="font-size:22px">주차별 최고 점수</h3><div id="hist-best"></div>
+      <h3 style="font-size:22px;margin-top:22px">예전 앱 기록 가져오기</h3>
+      <p class="tiny">모바일판(voca-lab)에서 '백업 내보내기'로 받은 파일을 넣으면 외운 단어·오답·시험 기록을 합쳐요.</p>
+      <input type="file" id="imp" accept=".json,application/json">
+      <p class="tiny" id="imp-msg"></p>
+    </aside>
+  </div>
+</section>
+</main>
+
+<script src="v2.js"></script>
+</body>
+</html>
