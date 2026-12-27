@@ -106,3 +106,36 @@ h3{font-size:1.22rem}
 .selfmark .btn.no{background:#b64b1c;color:#fff}
 @media (max-width:780px){.kbd{display:none}}
 .vs{margin:0 0 8px;padding-left:18px}.vs li{margin:0 0 3px}
+
+/* 스크롤로 보기 */
+.viewseg{display:inline-flex;gap:2px;background:#e8e8ed;padding:3px;border-radius:999px;margin:0 0 8px}
+.viewseg button{border:0;background:none;border-radius:999px;padding:6px 14px;font-size:.84rem;color:var(--sub);transition:background .25s,color .25s,box-shadow .25s}
+.viewseg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px #0002;font-weight:600}
+body.listview #cards .progress{display:none}
+#card-list{display:grid;gap:14px;margin-top:10px}
+.lcard{background:var(--alt);border-radius:24px;padding:24px 26px 18px;animation:lrise .5s cubic-bezier(.2,.8,.2,1) both;scroll-margin-top:70px}
+.lcard.known{box-shadow:inset 0 0 0 2px #1f7a3a33}
+.lcard.wrong{box-shadow:inset 0 0 0 2px #b64b1c40}
+.lhead{display:flex;align-items:center;gap:10px}
+.lword{font-weight:750;font-size:clamp(1.8rem,4vw,2.4rem);letter-spacing:-.03em;line-height:1.15}
+.lhead .chip{margin-left:auto}
+.lpron{display:flex;align-items:center;gap:8px;color:var(--sub);font-size:.95rem;margin-top:4px}
+.spk{border:0;width:32px;height:32px;border-radius:50%;background:#0071e31a;font-size:.9rem;line-height:1}
+.lmean{font-size:1.12rem;font-weight:650;margin:10px 0 2px;line-height:1.5}
+.lcard .detail{margin-top:8px;font-size:.95rem;line-height:1.6}
+.lcard .detail p{margin:0 0 8px}
+.lmark{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.lmark .btn{padding:6px 14px;font-size:.82rem}
+.lmark .btn.alt.on{background:#b64b1c;color:#fff}
+.lmore{text-align:center;padding:20px;font-size:.85rem}
+@keyframes lrise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(max-width:780px){
+  .lcard{padding:18px 18px 14px;border-radius:20px}
+  .lword{font-size:1.9rem}
+  .lcard .detail{font-size:.93rem;line-height:1.55}
+  .lcard .detail p{margin:0 0 6px}
+  body.listview .card-controls{grid-template-columns:1fr 1fr}
+  body.listview .card-controls [data-act=shuffle]{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){.lcard{animation:none}}
+#card-list{max-width:880px}

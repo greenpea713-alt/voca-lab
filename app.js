@@ -171,6 +171,48 @@ function tab(id) {
 
 /* ---------- 단어 카드 ---------- */
 let indices = [], idx = 0, reveal = false;
+let view = 'list'; try { view = localStorage.getItem('voca-view') || 'list'; } catch {}
+let listShown = 0, listIO = null;
+function setView(v) {
+  view = v; try { localStorage.setItem('voca-view', v); } catch {}
+  document.body.classList.toggle('listview', v === 'list');
+  document.querySelectorAll('#viewseg button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  renderCard();
+}
+// 스크롤로 보기: 뜻·예문·비교가 펼쳐진 카드를 위에서 아래로 쭉 (40개씩 이어서 불러옴)
+function listCard(i) {
+  const c = D.cards[i], k = known.has(c.w), x = wrong.has(c.w);
+  return `<article class="lcard${k ? ' known' : ''}${x ? ' wrong' : ''}" data-i="${i}">
+<div class="lhead"><div class="lword">${esc(c.w)}</div><span class="chip">WEEK ${c.week}</span></div>
+<div class="lpron"><button class="spk" data-act="sayw" data-w="${esc(c.w)}" aria-label="발음 듣기">🔊</button><span>${esc(c.pron || '')}${c.pos ? ' · ' + esc(c.pos) : ''}</span></div>
+<div class="lmean">${esc(c.meaning)}${c.gloss ? ` <span class="muted">(${esc(c.gloss)})</span>` : ''}</div>
+${detailHTML(i).replace(/<p><strong>[^<]*<\/strong> <span class="muted">[^<]*<\/span><\/p>\n?/, '').replace(/<p><strong>뜻<\/strong>[^\n]*?<\/p>/, '')}
+<div class="lmark"><button class="btn alt${x ? ' on' : ''}" data-act="lmark" data-v="0">다시 볼래요</button><button class="btn${k ? ' on' : ' alt'}" data-act="lmark" data-v="1">✓ 외웠어요</button></div>
+</article>`;
+}
+function renderList(more) {
+  const box = $('card-list');
+  if (!more) { listShown = 0; box.innerHTML = ''; }
+  if (!indices.length) { box.innerHTML = '<div class="panel">이 범위에 표시할 단어가 없어.</div>'; return; }
+  const next = indices.slice(listShown, listShown + 40);
+  box.querySelector('.lmore')?.remove();
+  box.insertAdjacentHTML('beforeend', next.map(listCard).join(''));
+  listShown += next.length;
+  if (listShown < indices.length) {
+    box.insertAdjacentHTML('beforeend', `<div class="lmore muted">${listShown} / ${indices.length} · 더 불러오는 중…</div>`);
+    listIO?.disconnect();
+    listIO = new IntersectionObserver(es => { if (es[0].isIntersecting) renderList(true); }, { rootMargin: '600px' });
+    listIO.observe(box.querySelector('.lmore'));
+  }
+}
+function listMark(b) {
+  const el = b.closest('.lcard'), w = D.cards[+el.dataset.i].w, ok = b.dataset.v === '1';
+  if (ok) { if (known.has(w)) known.delete(w); else { known.add(w); wrong.delete(w); } }
+  else { if (wrong.has(w)) wrong.delete(w); else { wrong.add(w); known.delete(w); } }
+  persist();
+  el.outerHTML = listCard(+el.dataset.i);
+  $('card-stat').textContent = `${indices.length}개 · 외운 단어 ${known.size}개 · 오답 ${wrong.size}개`;
+}
 function resetCards() {
   const week = +$('week').value, mode = $('card-mode').value;
   indices = [];
@@ -185,6 +227,8 @@ function resetCards() {
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function renderCard() {
   if (!D) return;
+  if (view === 'list') { $('card-reader').innerHTML = ''; $('card-stat').textContent = `${indices.length}개 · 외운 단어 ${known.size}개 · 오답 ${wrong.size}개`; renderList(false); return; }
+  $('card-list').innerHTML = ''; listIO?.disconnect();
   if (!indices.length) { $('card-reader').innerHTML = '<div class="panel">이 범위에 표시할 단어가 없어.</div>'; $('card-stat').textContent = ''; $('card-progress').style.width = '0'; return; }
   idx = Math.min(idx, indices.length - 1);
   const c = D.cards[indices[idx]];
@@ -220,6 +264,7 @@ function searchWords() {
   $('word-results').innerHTML = out.join('') || '<span class="muted">검색 결과가 없어.</span>';
 }
 function openWord(i) {
+  if (view === 'list') setView('flip');
   $('week').value = '0'; $('card-mode').value = 'all'; resetCards();
   idx = indices.indexOf(i); reveal = true; renderCard(); $('card-reader').scrollIntoView({ behavior: 'smooth' });
 }
@@ -382,6 +427,7 @@ const ACTIONS = {
   say: () => say(D.cards[indices[idx]].w), reveal: () => { reveal = true; renderCard(); },
   prev: () => moveCard(-1), next: () => moveCard(1), ok: () => mark(true), again: () => mark(false),
   shuffle: () => { shuffle(indices); idx = 0; reveal = false; renderCard(); },
+  view: b => setView(b.dataset.v), sayw: b => say(b.dataset.w), lmark: b => listMark(b),
   login, logout: () => logout(),
   start: startTest, submit: () => submitTest(false), skip: () => submitTest(true),
   sayq: () => say(D.cards[quiz[qi]].w), override: b => overrideKo(+b.dataset.i),
@@ -419,7 +465,7 @@ document.addEventListener('keydown', e => {
   $('word-search').oninput = () => { clearTimeout(searchTimer); searchTimer = setTimeout(searchWords, 120); };
   $('export').onclick = exportBackup;
   $('import').onchange = e => e.target.files[0] && importBackup(e.target.files[0]);
-  resetCards(); renderHistory();
+  setView(view); resetCards(); renderHistory();
   renderSync();
   try { await fbInit(); fb.U.onAuthStateChanged(fb.auth, u => { user = u; renderSync(); if (u) pullCloud(); }); }
   catch { cloudMsg('클라우드 연결 실패 · 이 기기에만 저장 중'); }
