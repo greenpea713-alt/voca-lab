@@ -16046,7 +16046,11 @@
       "syn": [
         "monetary",
         "financial"
-      ]
+      ],
+      "vs": "pecuniary: 개인·거래의 '돈' 자체(보상, 이해관계) · fiscal: 정부·기관의 재정(세금, 예산) · monetary: 통화·중앙은행(금리, 통화량)",
+      "note": "격식 있는 법률·학술 말. pecuniary interest(금전적 이해관계), pecuniary loss(금전적 손실).",
+      "ex2": "The director had a pecuniary interest in the deal.",
+      "ko2": "그 이사는 그 거래에 금전적 이해관계가 있었다."
     },
     {
       "w": "fiscal",
@@ -16062,7 +16066,11 @@
       "syn": [
         "financial",
         "budgetary"
-      ]
+      ],
+      "vs": "pecuniary: 개인·거래의 '돈' 자체(보상, 이해관계) · fiscal: 정부·기관의 재정(세금, 예산) · monetary: 통화·중앙은행(금리, 통화량)",
+      "note": "정부·기관의 재정(세입·세출). fiscal year(회계연도), fiscal policy(재정정책), fiscal space(재정 여력).",
+      "ex2": "The fiscal cost of the tax credits was far larger than expected.",
+      "ko2": "세액공제의 재정 비용이 예상보다 훨씬 컸다."
     },
     {
       "w": "monetary",
@@ -16078,7 +16086,11 @@
       "syn": [
         "pecuniary",
         "financial"
-      ]
+      ],
+      "vs": "pecuniary: 개인·거래의 '돈' 자체(보상, 이해관계) · fiscal: 정부·기관의 재정(세금, 예산) · monetary: 통화·중앙은행(금리, 통화량)",
+      "note": "통화·중앙은행과 관련된. monetary policy(통화정책), monetary value(금전적 가치).",
+      "ex2": "The central bank tightened monetary policy to curb inflation.",
+      "ko2": "중앙은행은 물가를 잡으려고 통화정책을 조였다."
     },
     {
       "w": "lucrative",
@@ -16095,7 +16107,11 @@
         "remunerative",
         "profitable",
         "rewarding"
-      ]
+      ],
+      "vs": "lucrative: 사업·시장이 돈벌이가 잘 됨(가장 흔함) · remunerative: 일·직책의 보수가 좋음(격식) · profitable: 이익이 남는(중립적·회계적)",
+      "note": "사업·계약·시장이 돈벌이가 잘 되는. 일상과 기사에서 가장 흔한 말.",
+      "ex2": "Tax-equity deals became a lucrative business for large banks.",
+      "ko2": "택스 에쿼티 거래는 대형 은행들에 수익성 좋은 사업이 됐다."
     },
     {
       "w": "remunerative",
@@ -16112,7 +16128,11 @@
         "lucrative",
         "profitable",
         "rewarding"
-      ]
+      ],
+      "vs": "lucrative: 사업·시장이 돈벌이가 잘 됨(가장 흔함) · remunerative: 일·직책의 보수가 좋음(격식) · profitable: 이익이 남는(중립적·회계적)",
+      "note": "remuneration(보수)의 형용사. 격식 있는 말로, 주로 일·직책에 씀.",
+      "ex2": "Consulting work proved more remunerative than teaching.",
+      "ko2": "컨설팅 일이 강의보다 보수가 더 좋았다."
     },
     {
       "w": "solvent",
@@ -16125,7 +16145,11 @@
       "combo": "remain solvent 지불 능력을 유지하다· organic solvent 유기 용매",
       "etym": "라틴어 solvere(풀다, 갚다). 빚을 풀어 갚을 수 있는; 용제.",
       "week": 13,
-      "syn": []
+      "syn": [],
+      "vs": "solvent: 빚을 갚을 능력이 있음 ↔ insolvent: 갚을 능력이 없음(경제적 상태) · bankrupt: 법원 절차로 파산이 선고된 법적 상태 · liquid/illiquid: 당장 현금화할 수 있는지(자산은 많아도 illiquid할 수 있음)",
+      "note": "부채를 갚을 능력이 있는. 화학에서는 '용매'라는 뜻도 있음.",
+      "ex2": "Regulators must ensure that banks remain solvent.",
+      "ko2": "규제당국은 은행들이 지급 능력을 유지하도록 해야 한다."
     },
     {
       "w": "insolvent",
@@ -16140,7 +16164,11 @@
       "week": 13,
       "syn": [
         "bankrupt"
-      ]
+      ],
+      "vs": "solvent: 빚을 갚을 능력이 있음 ↔ insolvent: 갚을 능력이 없음(경제적 상태) · bankrupt: 법원 절차로 파산이 선고된 법적 상태 · liquid/illiquid: 당장 현금화할 수 있는지(자산은 많아도 illiquid할 수 있음)",
+      "note": "부채가 자산보다 많아 갚을 수 없는 경제적 상태. 명사 insolvency(지급불능).",
+      "ex2": "The developer became insolvent after the subsidy was cut.",
+      "ko2": "보조금이 끊기자 그 개발사는 지급불능 상태가 됐다."
     },
     {
       "w": "amortize",
@@ -16153,7 +16181,11 @@
       "combo": "amortize the loan/debt 대출/채무를 분할 상환하다· amortize goodwill 영업권을 상각하다",
       "etym": "고대 프랑스어 amortir(죽이다: a + mort 죽음). 빚을 서서히 죽이다.",
       "week": 13,
-      "syn": []
+      "syn": [],
+      "vs": "amortize: 대출·무형자산을 여러 해에 나눠 상환·상각 · depreciate: 설비 같은 유형자산의 감가상각 · accrue: 이자·비용이 시간에 따라 쌓임(아직 안 냄)",
+      "note": "대출을 원리금으로 나눠 갚거나, 무형자산·비용을 여러 해에 나눠 비용 처리하는 것. PF의 amortization schedule(상환 스케줄).",
+      "ex2": "The loan amortizes over 18 years, matching the PPA term.",
+      "ko2": "대출은 PPA 기간에 맞춰 18년에 걸쳐 분할 상환된다."
     },
     {
       "w": "accrue",
@@ -16168,7 +16200,11 @@
       "week": 13,
       "syn": [
         "accumulate"
-      ]
+      ],
+      "vs": "amortize: 대출·무형자산을 여러 해에 나눠 상환·상각 · depreciate: 설비 같은 유형자산의 감가상각 · accrue: 이자·비용이 시간에 따라 쌓임(아직 안 냄)",
+      "note": "이자·이익·비용이 시간이 지나며 쌓이는. 'accrue to 누구'는 '~에게 돌아가다'.",
+      "ex2": "Most of the benefits accrue to large manufacturers.",
+      "ko2": "혜택의 대부분은 대형 제조사에 돌아간다."
     },
     {
       "w": "defray",
@@ -16184,7 +16220,8 @@
       "syn": [],
       "note": "격식 있는 말. 목적어는 거의 늘 cost(s)나 expenses. 'help defray the cost'가 가장 흔한 형태.",
       "ex2": "The grant will help defray travel expenses for experts.",
-      "ko2": "이 지원금은 전문가 여비를 충당하는 데 쓰인다."
+      "ko2": "이 지원금은 전문가 여비를 충당하는 데 쓰인다.",
+      "vs": "disburse: 기관이 기금·대출금을 집행 · remit: 송금(또는 '소관') · reimburse: 먼저 쓴 비용을 돌려줌(정산) · defray: 특정 비용을 대신 부담 · pay: 일반적인 지불"
     },
     {
       "w": "disburse",
@@ -16199,7 +16236,11 @@
       "week": 13,
       "syn": [
         "pay"
-      ]
+      ],
+      "vs": "disburse: 기관이 기금·대출금을 집행 · remit: 송금(또는 '소관') · reimburse: 먼저 쓴 비용을 돌려줌(정산) · defray: 특정 비용을 대신 부담 · pay: 일반적인 지불",
+      "note": "기금·대출금을 실제로 내주다. 은행·ODA 용어로 매우 흔함: disbursement(인출, 집행).",
+      "ex2": "The loan will be disbursed in three tranches.",
+      "ko2": "대출금은 세 번에 나눠 집행된다."
     },
     {
       "w": "levy",
@@ -16215,7 +16256,11 @@
       "syn": [
         "impose",
         "tax"
-      ]
+      ],
+      "vs": "levy: 정부가 세금·부담금을 부과(동사·명사) · impose: 세금·규제·제재 등 무엇이든 부과(더 넓음) · tax: 세금을 매기다",
+      "note": "정부가 세금·벌금을 부과하다, 또는 그 부과금. 주어는 대개 정부.",
+      "ex2": "The government levied a tariff on imported panels.",
+      "ko2": "정부는 수입 패널에 관세를 부과했다."
     },
     {
       "w": "remit",
@@ -16228,7 +16273,11 @@
       "combo": "remit money/payment 송금하다· within the remit of ~의 소관 내에서",
       "etym": "라틴어 re(되돌려) + mittere(보내다). 돌려보내다 → 송금하다, 맡겨진 소관.",
       "week": 13,
-      "syn": []
+      "syn": [],
+      "vs": "disburse: 기관이 기금·대출금을 집행 · remit: 송금(또는 '소관') · reimburse: 먼저 쓴 비용을 돌려줌(정산) · defray: 특정 비용을 대신 부담 · pay: 일반적인 지불",
+      "note": "① 송금하다(remittance: 해외 송금) ② 명사로 '소관, 권한 범위'(within/outside our remit).",
+      "ex2": "That issue falls outside the committee's remit.",
+      "ko2": "그 문제는 위원회의 소관 밖이다."
     },
     {
       "w": "reimburse",
@@ -16244,7 +16293,11 @@
       "syn": [
         "repay",
         "refund"
-      ]
+      ],
+      "vs": "reimburse: 쓴 비용을 돌려줌(정산) · refund: 낸 돈을 환불 · indemnify: 손해·책임을 배상하기로 보장(계약 조항) · compensate: 손실·노력에 대한 보상(가장 넓음)",
+      "note": "먼저 쓴 돈을 나중에 돌려주다. 출장비·경비 정산에 흔함.",
+      "ex2": "Travel costs will be reimbursed upon submission of receipts.",
+      "ko2": "영수증을 제출하면 여비를 정산해 준다."
     },
     {
       "w": "underwrite",
@@ -16260,7 +16313,11 @@
       "syn": [
         "guarantee",
         "insure"
-      ]
+      ],
+      "vs": "underwrite: 위험을 떠안고 인수·보증(증권, 보험, 대출 심사) · guarantee: 채무 이행을 보장 · insure: 보험으로 손실을 보장",
+      "note": "① 보험·증권을 인수하다 ② 비용·위험을 보증하다. 은행에서 underwriting은 대출 심사도 뜻함.",
+      "ex2": "The bank agreed to underwrite the bond issue.",
+      "ko2": "그 은행은 채권 발행을 인수하기로 했다."
     },
     {
       "w": "precarious",
@@ -16278,7 +16335,11 @@
         "hazardous",
         "dangerous",
         "risky"
-      ]
+      ],
+      "vs": "precarious: 불안정해서 곧 무너질 것 같은 상태(일자리, 재정, 균형) · perilous: 위험이 크고 극적인(문어적, 여정·상황) · hazardous: 건강·안전에 해로운(물질, 작업) · risky: 가장 일반적인 '위험한'",
+      "note": "언제 무너질지 모르게 불안정한. 일자리·재정·균형에 씀.",
+      "ex2": "Many contract workers live in precarious conditions.",
+      "ko2": "많은 계약직 노동자가 불안정한 처지에서 산다."
     },
     {
       "w": "perilous",
@@ -16296,7 +16357,11 @@
         "hazardous",
         "dangerous",
         "risky"
-      ]
+      ],
+      "vs": "precarious: 불안정해서 곧 무너질 것 같은 상태(일자리, 재정, 균형) · perilous: 위험이 크고 극적인(문어적, 여정·상황) · hazardous: 건강·안전에 해로운(물질, 작업) · risky: 가장 일반적인 '위험한'",
+      "note": "peril(큰 위험)의 형용사. 문어적이고 극적인 느낌.",
+      "ex2": "The refugees made a perilous journey across the sea.",
+      "ko2": "난민들은 바다를 건너는 위험한 여정에 올랐다."
     },
     {
       "w": "hazardous",
@@ -16314,7 +16379,11 @@
         "perilous",
         "dangerous",
         "risky"
-      ]
+      ],
+      "vs": "precarious: 불안정해서 곧 무너질 것 같은 상태(일자리, 재정, 균형) · perilous: 위험이 크고 극적인(문어적, 여정·상황) · hazardous: 건강·안전에 해로운(물질, 작업) · risky: 가장 일반적인 '위험한'",
+      "note": "물질·작업·환경이 안전에 해로운. hazardous waste/materials.",
+      "ex2": "Workers must wear protective gear when handling hazardous materials.",
+      "ko2": "유해 물질을 다룰 때는 보호 장비를 착용해야 한다."
     },
     {
       "w": "jeopardize",
@@ -16334,7 +16403,8 @@
       ],
       "note": "핵심은 '위험에 빠뜨리다'. ruin(망치다)은 이미 망가뜨린 것, jeopardize는 망가질 위험에 놓이게 한 것.",
       "ex2": "Delays could jeopardize the project's financing.",
-      "ko2": "지연되면 사업의 자금 조달이 위태로워질 수 있다."
+      "ko2": "지연되면 사업의 자금 조달이 위태로워질 수 있다.",
+      "vs": "jeopardize: 계획·관계·안전을 위태롭게(가장 흔함) · imperil: 같은 뜻, 더 문어적이고 극적 · endanger: 생명·종에 자주(endangered species)"
     },
     {
       "w": "imperil",
@@ -16351,7 +16421,11 @@
         "jeopardize",
         "endanger",
         "threaten"
-      ]
+      ],
+      "vs": "jeopardize: 계획·관계·안전을 위태롭게(가장 흔함) · imperil: 같은 뜻, 더 문어적이고 극적 · endanger: 생명·종에 자주(endangered species)",
+      "note": "jeopardize와 같은 뜻이지만 더 문어적. peril(위험)에 빠뜨리다.",
+      "ex2": "Rising interest rates could imperil the energy transition.",
+      "ko2": "금리가 오르면 에너지 전환이 위태로워질 수 있다."
     },
     {
       "w": "vulnerable",
@@ -16368,7 +16442,11 @@
         "susceptible",
         "exposed",
         "prone"
-      ]
+      ],
+      "vs": "vulnerable: 공격·피해를 입기 쉬운 약한 상태 · susceptible: 영향·질병·설득에 쉽게 반응하는 · prone: 나쁜 일을 겪거나 하는 경향(accident-prone) · exposed: 위험에 그대로 노출된",
+      "note": "공격·피해·비판을 받기 쉬운. 'vulnerable to + 명사'.",
+      "ex2": "Small economies are vulnerable to commodity price shocks.",
+      "ko2": "작은 경제는 원자재 가격 충격에 취약하다."
     },
     {
       "w": "susceptible",
@@ -16385,7 +16463,11 @@
         "vulnerable",
         "exposed",
         "prone"
-      ]
+      ],
+      "vs": "vulnerable: 공격·피해를 입기 쉬운 약한 상태 · susceptible: 영향·질병·설득에 쉽게 반응하는 · prone: 나쁜 일을 겪거나 하는 경향(accident-prone) · exposed: 위험에 그대로 노출된",
+      "note": "'susceptible to + 질병/영향/설득'. 쉽게 영향을 받는다는 데 초점.",
+      "ex2": "Older panels are more susceptible to heat damage.",
+      "ko2": "오래된 패널일수록 열 손상을 받기 쉽다."
     },
     {
       "w": "robust",
@@ -16404,7 +16486,11 @@
         "strong",
         "sturdy",
         "tough"
-      ]
+      ],
+      "vs": "robust: 처음부터 튼튼해서 잘 안 깨짐(경제, 결과, 시스템) · resilient: 충격을 받아도 다시 회복함 · hardy: 거친 환경·추위를 잘 견딤(식물, 사람) · sturdy: 물건이 튼튼하게 만들어진",
+      "note": "경제·결과·시스템에 많이 씀. robust growth, 통계에서 robust results(강건한 결과).",
+      "ex2": "The results are robust to alternative specifications.",
+      "ko2": "결과는 다른 모형 설정에서도 강건하다."
     },
     {
       "w": "resilient",
@@ -16423,7 +16509,11 @@
         "strong",
         "sturdy",
         "tough"
-      ]
+      ],
+      "vs": "robust: 처음부터 튼튼해서 잘 안 깨짐(경제, 결과, 시스템) · resilient: 충격을 받아도 다시 회복함 · hardy: 거친 환경·추위를 잘 견딤(식물, 사람) · sturdy: 물건이 튼튼하게 만들어진",
+      "note": "충격 뒤 회복하는 능력. resilient supply chain, grid resilience.",
+      "ex2": "Battery storage makes the grid more resilient to outages.",
+      "ko2": "배터리 저장장치는 전력망이 정전에 더 잘 버티게 해 준다."
     },
     {
       "w": "hardy",
@@ -16442,7 +16532,11 @@
         "strong",
         "sturdy",
         "tough"
-      ]
+      ],
+      "vs": "robust: 처음부터 튼튼해서 잘 안 깨짐(경제, 결과, 시스템) · resilient: 충격을 받아도 다시 회복함 · hardy: 거친 환경·추위를 잘 견딤(식물, 사람) · sturdy: 물건이 튼튼하게 만들어진",
+      "note": "식물·동물·사람이 추위·고생을 잘 견디는.",
+      "ex2": "Hardy crops can survive the harsh winters.",
+      "ko2": "강인한 작물은 혹독한 겨울도 견딘다."
     },
     {
       "w": "buffer",
@@ -16464,7 +16558,8 @@
       ],
       "note": "충격을 흡수하는 것(명사)·흡수하다(동사). a buffer against(~에 대한 완충), buffer stock(비축 재고).",
       "ex2": "Reserves act as a buffer against price shocks.",
-      "ko2": "준비금은 가격 충격에 대한 완충 역할을 한다."
+      "ko2": "준비금은 가격 충격에 대한 완충 역할을 한다.",
+      "vs": "buffer: 사이에서 충격을 흡수(완충) · safeguard: 미리 마련한 보호 장치(규정, 조치) · insulate: 바깥 영향에서 떼어 보호 · hedge: 반대 거래로 위험을 줄임(금융)"
     },
     {
       "w": "safeguard",
@@ -16483,7 +16578,11 @@
         "hedge",
         "protect",
         "shield"
-      ]
+      ],
+      "vs": "buffer: 사이에서 충격을 흡수(완충) · safeguard: 미리 마련한 보호 장치(규정, 조치) · insulate: 바깥 영향에서 떼어 보호 · hedge: 반대 거래로 위험을 줄임(금융)",
+      "note": "보호 장치(명사), 보호하다(동사). 규정·조치에 자주: safeguards against fraud.",
+      "ex2": "The contract includes safeguards against cost overruns.",
+      "ko2": "계약에는 비용 초과에 대비한 보호 장치가 들어 있다."
     },
     {
       "w": "insulate",
@@ -16505,7 +16604,8 @@
       ],
       "note": "'insulate A from B(B로부터 A를 보호하다)' 형태로 자주 씀. 전선·건물의 단열·절연에도 씀.",
       "ex2": "Long-term contracts insulate developers from price swings.",
-      "ko2": "장기 계약은 개발사를 가격 변동으로부터 보호한다."
+      "ko2": "장기 계약은 개발사를 가격 변동으로부터 보호한다.",
+      "vs": "buffer: 사이에서 충격을 흡수(완충) · safeguard: 미리 마련한 보호 장치(규정, 조치) · insulate: 바깥 영향에서 떼어 보호 · hedge: 반대 거래로 위험을 줄임(금융)"
     },
     {
       "w": "hedge",
@@ -16524,7 +16624,11 @@
         "insulate",
         "protect",
         "shield"
-      ]
+      ],
+      "vs": "buffer: 사이에서 충격을 흡수(완충) · safeguard: 미리 마련한 보호 장치(규정, 조치) · insulate: 바깥 영향에서 떼어 보호 · hedge: 반대 거래로 위험을 줄임(금융)",
+      "note": "금융: 반대 거래로 위험을 줄이다(hedge against inflation). 말: 확답을 피하다(hedge one's answer).",
+      "ex2": "Developers hedge power prices with long-term PPAs.",
+      "ko2": "개발사들은 장기 PPA로 전력 가격 위험을 헤지한다."
     },
     {
       "w": "indemnify",
@@ -16540,7 +16644,11 @@
       "syn": [
         "compensate",
         "insure"
-      ]
+      ],
+      "vs": "reimburse: 쓴 비용을 돌려줌(정산) · refund: 낸 돈을 환불 · indemnify: 손해·책임을 배상하기로 보장(계약 조항) · compensate: 손실·노력에 대한 보상(가장 넓음)",
+      "note": "계약서 용어. 상대방의 손해·책임을 배상하기로 약속하다. indemnity clause(면책·배상 조항).",
+      "ex2": "The supplier agrees to indemnify the buyer against any claims.",
+      "ko2": "공급자는 어떤 청구에 대해서도 구매자에게 배상하기로 한다."
     },
     {
       "w": "prescient",
@@ -16557,7 +16665,11 @@
         "prophetic",
         "foresighted",
         "visionary"
-      ]
+      ],
+      "vs": "prescient: 미래를 정확히 내다본(결과적으로 맞음, 칭찬) · prophetic: 예언 같은(극적·종교적 뉘앙스) · provident: 미래에 대비해 아끼고 준비하는(행동) · prognosis: 앞으로의 경과 예측(명사)",
+      "note": "미래를 정확히 내다본. 칭찬할 때 씀: a prescient warning.",
+      "ex2": "Her 2019 warning about supply chains proved prescient.",
+      "ko2": "공급망에 대한 그녀의 2019년 경고는 선견지명이었다."
     },
     {
       "w": "prophetic",
@@ -16574,7 +16686,11 @@
         "prescient",
         "foresighted",
         "visionary"
-      ]
+      ],
+      "vs": "prescient: 미래를 정확히 내다본(결과적으로 맞음, 칭찬) · prophetic: 예언 같은(극적·종교적 뉘앙스) · provident: 미래에 대비해 아끼고 준비하는(행동) · prognosis: 앞으로의 경과 예측(명사)",
+      "note": "예언하는, 예언처럼 들어맞은. prophet(예언자).",
+      "ex2": "His words now seem almost prophetic.",
+      "ko2": "그의 말은 지금 보면 거의 예언 같다."
     },
     {
       "w": "prognosis",
@@ -16593,7 +16709,8 @@
       ],
       "note": "diagnosis는 지금 무엇이 문제인지(진단), prognosis는 앞으로 어떻게 될지(예후·전망). 경제 전망에도 씀. '예언'은 prophecy.",
       "ex2": "The prognosis for the solar market after 2027 is uncertain.",
-      "ko2": "2027년 이후 태양광 시장 전망은 불확실하다."
+      "ko2": "2027년 이후 태양광 시장 전망은 불확실하다.",
+      "vs": "prognosis: 앞으로의 경과 예측(의학, 경제) · diagnosis: 지금 문제의 진단 · forecast: 수치·날씨 예측 · prophecy: 예언"
     },
     {
       "w": "provident",
@@ -16611,7 +16728,8 @@
       ],
       "note": "주로 돈·저축·자원 관리에 씀. 반대말 improvident. provide, providence와 같은 뿌리(pro 앞 + videre 보다).",
       "ex2": "Singapore's Central Provident Fund is a mandatory savings scheme.",
-      "ko2": "싱가포르 중앙적립기금은 의무 저축 제도다."
+      "ko2": "싱가포르 중앙적립기금은 의무 저축 제도다.",
+      "vs": "prescient: 미래를 정확히 내다본(결과적으로 맞음, 칭찬) · prophetic: 예언 같은(극적·종교적 뉘앙스) · provident: 미래에 대비해 아끼고 준비하는(행동) · prognosis: 앞으로의 경과 예측(명사)"
     },
     {
       "w": "improvident",
@@ -16631,7 +16749,8 @@
       ],
       "note": "앞날을 대비하지 않고 쓰는 것. 'improvident lending(무분별한 대출)'처럼 금융 기사에 나옴. 반대말 provident.",
       "ex2": "Improvident lending fueled the 2008 crisis.",
-      "ko2": "무분별한 대출이 2008년 위기를 키웠다."
+      "ko2": "무분별한 대출이 2008년 위기를 키웠다.",
+      "vs": "improvident: 미래 대비 없이 돈·자원을 씀 · myopic: 장기 결과를 못 보고 단기만 봄(생각) · blinkered: 다른 관점을 안 봄(시야) · imprudent: 경솔한(판단 전반)"
     },
     {
       "w": "myopic",
@@ -16651,7 +16770,8 @@
       ],
       "note": "원래 의학 용어 '근시의'지만 '근시안적인'으로 더 많이 씀. a myopic focus on quarterly earnings(분기 실적에만 매달림). blinkered와 비교: myopic은 시간, blinkered는 시야.",
       "ex2": "A myopic focus on quarterly earnings hurts long-term investment.",
-      "ko2": "분기 실적에만 매달리면 장기 투자가 손상된다."
+      "ko2": "분기 실적에만 매달리면 장기 투자가 손상된다.",
+      "vs": "improvident: 미래 대비 없이 돈·자원을 씀 · myopic: 장기 결과를 못 보고 단기만 봄(생각) · blinkered: 다른 관점을 안 봄(시야) · imprudent: 경솔한(판단 전반)"
     },
     {
       "w": "equitable",
@@ -16673,7 +16793,11 @@
         "neutral",
         "objective",
         "just"
-      ]
+      ],
+      "vs": "equitable: 분배·결과가 공평(형평) · impartial: 판단하는 사람이 어느 편도 안 듦 · disinterested: 이해관계가 없어 사심 없는(uninterested '관심 없는'과 다름) · unbiased: 편견이 없는(판단, 데이터) · evenhanded: 모두를 똑같이 대하는 태도",
+      "note": "공평하고 정의로운. 결과·분배에 자주: equitable distribution, equitable access.",
+      "ex2": "The fund aims for an equitable distribution of benefits.",
+      "ko2": "그 기금은 혜택을 공평하게 나누는 것을 목표로 한다."
     },
     {
       "w": "impartial",
@@ -16695,7 +16819,11 @@
         "neutral",
         "objective",
         "just"
-      ]
+      ],
+      "vs": "equitable: 분배·결과가 공평(형평) · impartial: 판단하는 사람이 어느 편도 안 듦 · disinterested: 이해관계가 없어 사심 없는(uninterested '관심 없는'과 다름) · unbiased: 편견이 없는(판단, 데이터) · evenhanded: 모두를 똑같이 대하는 태도",
+      "note": "심판·판사·조사가 어느 편도 들지 않는.",
+      "ex2": "The panel conducted an impartial review.",
+      "ko2": "위원회는 공정한 검토를 진행했다."
     },
     {
       "w": "disinterested",
@@ -16717,7 +16845,11 @@
         "neutral",
         "objective",
         "just"
-      ]
+      ],
+      "vs": "equitable: 분배·결과가 공평(형평) · impartial: 판단하는 사람이 어느 편도 안 듦 · disinterested: 이해관계가 없어 사심 없는(uninterested '관심 없는'과 다름) · unbiased: 편견이 없는(판단, 데이터) · evenhanded: 모두를 똑같이 대하는 태도",
+      "note": "이해관계가 없어 공정한. uninterested(관심 없는)와 다르니 주의.",
+      "ex2": "We need a disinterested third party to settle the dispute.",
+      "ko2": "분쟁을 해결하려면 이해관계 없는 제3자가 필요하다."
     },
     {
       "w": "unbiased",
@@ -16739,7 +16871,11 @@
         "neutral",
         "objective",
         "just"
-      ]
+      ],
+      "vs": "equitable: 분배·결과가 공평(형평) · impartial: 판단하는 사람이 어느 편도 안 듦 · disinterested: 이해관계가 없어 사심 없는(uninterested '관심 없는'과 다름) · unbiased: 편견이 없는(판단, 데이터) · evenhanded: 모두를 똑같이 대하는 태도",
+      "note": "편견·치우침이 없는. 통계: unbiased estimator(불편추정량).",
+      "ex2": "OLS gives an unbiased estimate under these assumptions.",
+      "ko2": "이 가정들 아래에서 OLS는 불편 추정치를 준다."
     },
     {
       "w": "evenhanded",
@@ -16761,7 +16897,11 @@
         "neutral",
         "objective",
         "just"
-      ]
+      ],
+      "vs": "equitable: 분배·결과가 공평(형평) · impartial: 판단하는 사람이 어느 편도 안 듦 · disinterested: 이해관계가 없어 사심 없는(uninterested '관심 없는'과 다름) · unbiased: 편견이 없는(판단, 데이터) · evenhanded: 모두를 똑같이 대하는 태도",
+      "note": "여러 쪽을 똑같이 대하는 태도.",
+      "ex2": "The report gives an evenhanded account of both sides.",
+      "ko2": "그 보고서는 양쪽 입장을 공평하게 다룬다."
     },
     {
       "w": "partisan",
@@ -16781,7 +16921,8 @@
       ],
       "note": "당파적인(형용사), 한쪽 편 지지자(명사). bipartisan은 '초당적인'.",
       "ex2": "The bill passed with bipartisan support despite partisan rhetoric.",
-      "ko2": "당파적 발언에도 그 법안은 초당적 지지로 통과됐다."
+      "ko2": "당파적 발언에도 그 법안은 초당적 지지로 통과됐다.",
+      "vs": "partisan: 정당·파벌에 치우친(정치) · biased: 한쪽으로 치우친(판단, 데이터, 일반) · prejudiced: 특정 집단에 대한 선입견 · bipartisan: 초당적"
     },
     {
       "w": "biased",
@@ -16798,7 +16939,11 @@
         "partisan",
         "onesided",
         "prejudiced"
-      ]
+      ],
+      "vs": "partisan: 정당·파벌에 치우친(정치) · biased: 한쪽으로 치우친(판단, 데이터, 일반) · prejudiced: 특정 집단에 대한 선입견 · bipartisan: 초당적",
+      "note": "'biased toward/against'. 통계: biased sample(편향된 표본).",
+      "ex2": "The survey sample was biased toward urban households.",
+      "ko2": "설문 표본은 도시 가구 쪽으로 치우쳐 있었다."
     },
     {
       "w": "consequential",
@@ -16816,7 +16961,11 @@
         "significant",
         "important",
         "weighty"
-      ]
+      ],
+      "vs": "consequential: 결과·파급이 큰 · momentous: 역사적 순간처럼 중대한(사건, 결정) · significant: 의미 있는(일반, 통계적 유의) · far-reaching: 영향이 넓게 미치는 · sweeping: 범위가 넓고 전면적인(변화, 권한)",
+      "note": "결과가 큰, 중대한. 계약서에서는 '결과로 생긴'(consequential damages: 간접 손해).",
+      "ex2": "This is the most consequential policy decision in decades.",
+      "ko2": "이것은 수십 년 만에 가장 중대한 정책 결정이다."
     },
     {
       "w": "momentous",
@@ -16834,7 +16983,11 @@
         "significant",
         "important",
         "weighty"
-      ]
+      ],
+      "vs": "consequential: 결과·파급이 큰 · momentous: 역사적 순간처럼 중대한(사건, 결정) · significant: 의미 있는(일반, 통계적 유의) · far-reaching: 영향이 넓게 미치는 · sweeping: 범위가 넓고 전면적인(변화, 권한)",
+      "note": "역사적으로 중대한 순간·결정.",
+      "ex2": "Signing the treaty was a momentous decision.",
+      "ko2": "조약 서명은 중대한 결정이었다."
     },
     {
       "w": "far-reaching",
@@ -16852,7 +17005,8 @@
       ],
       "note": "영향·결과가 넓게 미치는. far-reaching consequences/implications/reforms가 대표 형태.",
       "ex2": "The ruling has far-reaching implications for the industry.",
-      "ko2": "그 판결은 업계 전반에 광범위한 영향을 준다."
+      "ko2": "그 판결은 업계 전반에 광범위한 영향을 준다.",
+      "vs": "consequential: 결과·파급이 큰 · momentous: 역사적 순간처럼 중대한(사건, 결정) · significant: 의미 있는(일반, 통계적 유의) · far-reaching: 영향이 넓게 미치는 · sweeping: 범위가 넓고 전면적인(변화, 권한)"
     },
     {
       "w": "seminal",
@@ -16872,7 +17026,8 @@
       ],
       "note": "논문·책·연구에 거의 정해진 표현처럼 붙음(a seminal paper/work/study). 이후 연구의 출발점이 됐다는 뜻.",
       "ex2": "Akerlof's seminal 1970 paper launched the economics of information.",
-      "ko2": "애컬로프의 1970년 논문이 정보경제학을 열었다."
+      "ko2": "애컬로프의 1970년 논문이 정보경제학을 열었다.",
+      "vs": "seminal: 이후 연구의 씨앗이 된(논문, 작품) · landmark: 기념비적인(판결, 법, 합의) · groundbreaking: 처음 시도한 혁신적인 · watershed: 전후가 갈리는 분기점"
     },
     {
       "w": "landmark",
@@ -16891,7 +17046,11 @@
         "groundbreaking",
         "watershed",
         "milestone"
-      ]
+      ],
+      "vs": "seminal: 이후 연구의 씨앗이 된(논문, 작품) · landmark: 기념비적인(판결, 법, 합의) · groundbreaking: 처음 시도한 혁신적인 · watershed: 전후가 갈리는 분기점",
+      "note": "기념비적인(형용사로 자주): landmark ruling/legislation/agreement.",
+      "ex2": "The IRA was landmark climate legislation.",
+      "ko2": "IRA는 기념비적인 기후 법안이었다."
     },
     {
       "w": "watershed",
@@ -16907,7 +17066,11 @@
       "syn": [
         "landmark",
         "milestone"
-      ]
+      ],
+      "vs": "seminal: 이후 연구의 씨앗이 된(논문, 작품) · landmark: 기념비적인(판결, 법, 합의) · groundbreaking: 처음 시도한 혁신적인 · watershed: 전후가 갈리는 분기점",
+      "note": "원뜻은 '분수령'. a watershed moment/year(분기점).",
+      "ex2": "2022 was a watershed year for US clean energy policy.",
+      "ko2": "2022년은 미국 청정에너지 정책의 분수령이었다."
     },
     {
       "w": "boon",
@@ -16928,7 +17091,8 @@
       ],
       "note": "어떤 상황을 크게 좋게 만들어 주는 혜택. 'a boon to/for 누구' 형태로 자주 씀. bonanza는 '큰돈', boon은 '도움'.",
       "ex2": "The transferability rule was a boon for small developers.",
-      "ko2": "양도 규정은 소규모 개발사에 큰 혜택이었다."
+      "ko2": "양도 규정은 소규모 개발사에 큰 혜택이었다.",
+      "vs": "boon: 도움이 되는 혜택 · windfall: 노력 없이 뜻밖에 생긴 돈(windfall tax 횡재세) · bonanza: 큰돈이 쏟아지는 대박 · godsend: 딱 필요할 때 온 선물"
     },
     {
       "w": "windfall",
@@ -16946,7 +17110,11 @@
         "bonanza",
         "blessing",
         "godsend"
-      ]
+      ],
+      "vs": "boon: 도움이 되는 혜택 · windfall: 노력 없이 뜻밖에 생긴 돈(windfall tax 횡재세) · bonanza: 큰돈이 쏟아지는 대박 · godsend: 딱 필요할 때 온 선물",
+      "note": "뜻밖의 큰 이익. windfall profits, windfall tax(횡재세).",
+      "ex2": "Energy firms reaped windfall profits after the price spike.",
+      "ko2": "가격 급등 후 에너지 기업들은 횡재 수익을 거뒀다."
     },
     {
       "w": "bonanza",
@@ -16967,7 +17135,8 @@
       ],
       "note": "갑자기 크게 이익이 나는 것. boon은 '도움', bonanza는 '큰돈'.",
       "ex2": "The IRA was a bonanza for battery manufacturers.",
-      "ko2": "IRA는 배터리 제조사들에게 노다지였다."
+      "ko2": "IRA는 배터리 제조사들에게 노다지였다.",
+      "vs": "boon: 도움이 되는 혜택 · windfall: 노력 없이 뜻밖에 생긴 돈(windfall tax 횡재세) · bonanza: 큰돈이 쏟아지는 대박 · godsend: 딱 필요할 때 온 선물"
     },
     {
       "w": "boondoggle",
@@ -16983,7 +17152,8 @@
       "syn": [],
       "note": "정부·공공 사업 비판에 자주 쓰는 구어적 표현. government boondoggle.",
       "ex2": "The new stadium was a taxpayer-funded boondoggle.",
-      "ko2": "새 경기장은 세금으로 지은 헛사업이었다."
+      "ko2": "새 경기장은 세금으로 지은 헛사업이었다.",
+      "vs": "boondoggle: 처음부터 돈만 쓰는 쓸데없는 사업 · debacle: 무너지듯 크게 망한 실패 · fiasco: 우스꽝스럽고 창피한 실패 · flop: 흥행 실패(구어) · disaster: 일반적인 큰 실패·재해"
     },
     {
       "w": "debacle",
@@ -17001,7 +17171,11 @@
         "failure",
         "disaster",
         "flop"
-      ]
+      ],
+      "vs": "boondoggle: 처음부터 돈만 쓰는 쓸데없는 사업 · debacle: 무너지듯 크게 망한 실패 · fiasco: 우스꽝스럽고 창피한 실패 · flop: 흥행 실패(구어) · disaster: 일반적인 큰 실패·재해",
+      "note": "갑작스럽고 창피한 대실패. 무너지는 느낌.",
+      "ex2": "The product launch was a complete debacle.",
+      "ko2": "제품 출시는 완전한 대실패였다."
     },
     {
       "w": "fiasco",
@@ -17019,7 +17193,11 @@
         "failure",
         "disaster",
         "flop"
-      ]
+      ],
+      "vs": "boondoggle: 처음부터 돈만 쓰는 쓸데없는 사업 · debacle: 무너지듯 크게 망한 실패 · fiasco: 우스꽝스럽고 창피한 실패 · flop: 흥행 실패(구어) · disaster: 일반적인 큰 실패·재해",
+      "note": "우스꽝스럽고 창피한 실패.",
+      "ex2": "The auction turned into a fiasco when no one bid.",
+      "ko2": "아무도 입찰하지 않아 경매는 웃음거리가 됐다."
     },
     {
       "w": "calamity",
@@ -17039,7 +17217,8 @@
       ],
       "note": "피해와 고통이 큰 사건. disaster와 비슷하지만 조금 더 문어적. 곤경의 크기: predicament < quagmire < calamity.",
       "ex2": "The famine was a humanitarian calamity.",
-      "ko2": "그 기근은 인도적 참사였다."
+      "ko2": "그 기근은 인도적 참사였다.",
+      "vs": "calamity: 큰 피해를 준 재앙(문어적) · catastrophe: 가장 일반적인 대재앙 · cataclysm: 기존 질서를 뒤엎는 격변 · disaster: 일반적인 재난"
     },
     {
       "w": "cataclysm",
@@ -17059,7 +17238,8 @@
       ],
       "note": "기존 질서를 뒤엎은 격변. 문어적이라 역사 서술에 잘 어울림(the cataclysm of 1914). 코로나 같은 위기에는 crisis, catastrophe가 더 흔함. 형용사 cataclysmic은 기사에도 자주 나옴.",
       "ex2": "The war was a cataclysm that redrew the map of Europe.",
-      "ko2": "그 전쟁은 유럽 지도를 다시 그린 대격변이었다."
+      "ko2": "그 전쟁은 유럽 지도를 다시 그린 대격변이었다.",
+      "vs": "calamity: 큰 피해를 준 재앙(문어적) · catastrophe: 가장 일반적인 대재앙 · cataclysm: 기존 질서를 뒤엎는 격변 · disaster: 일반적인 재난"
     },
     {
       "w": "quagmire",
@@ -17080,7 +17260,8 @@
       ],
       "note": "빠져나오려 할수록 깊어지고 길어지는 상황. 베트남전을 'the Vietnam quagmire'라고 부름. 동사 mire도 같이: mired in debt(빚더미에 빠진). 'bureaucratic quagmire'는 서류·승인 절차에 묶여 일이 오래 진척되지 않는 상황.",
       "ex2": "The permit process became a bureaucratic quagmire.",
-      "ko2": "인허가 절차가 관료적 수렁이 됐다."
+      "ko2": "인허가 절차가 관료적 수렁이 됐다.",
+      "vs": "quagmire: 빠져나오기 어렵고 오래 끄는 수렁 · predicament: 어떻게 해야 할지 모르는 난처한 처지 · plight: 동정을 받을 만한 딱한 처지 · dilemma: 두 선택지 중 고르기 어려운 상황"
     },
     {
       "w": "predicament",
@@ -17101,7 +17282,8 @@
       ],
       "note": "어떻게 해야 할지 모르는 난처한 처지. 선택이 어렵다는 데 초점. quagmire는 빠져나오려 할수록 깊어지는 장기 수렁.",
       "ex2": "Loss-making firms are in a predicament: they earn credits they cannot use.",
-      "ko2": "적자기업은 쓸 수 없는 공제를 쌓는 곤경에 처해 있다."
+      "ko2": "적자기업은 쓸 수 없는 공제를 쌓는 곤경에 처해 있다.",
+      "vs": "quagmire: 빠져나오기 어렵고 오래 끄는 수렁 · predicament: 어떻게 해야 할지 모르는 난처한 처지 · plight: 동정을 받을 만한 딱한 처지 · dilemma: 두 선택지 중 고르기 어려운 상황"
     },
     {
       "w": "plight",
@@ -17119,7 +17301,11 @@
         "predicament",
         "dilemma",
         "difficulty"
-      ]
+      ],
+      "vs": "quagmire: 빠져나오기 어렵고 오래 끄는 수렁 · predicament: 어떻게 해야 할지 모르는 난처한 처지 · plight: 동정을 받을 만한 딱한 처지 · dilemma: 두 선택지 중 고르기 어려운 상황",
+      "note": "동정을 부르는 어려운 처지. the plight of refugees/farmers.",
+      "ex2": "The report highlighted the plight of displaced workers.",
+      "ko2": "보고서는 일자리를 잃은 노동자들의 딱한 처지를 조명했다."
     },
     {
       "w": "détente",

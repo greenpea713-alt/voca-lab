@@ -105,3 +105,4 @@ h3{font-size:1.22rem}
 .selfmark .btn.mid{background:#d9a400;color:#fff}
 .selfmark .btn.no{background:#b64b1c;color:#fff}
 @media (max-width:780px){.kbd{display:none}}
+.vs{margin:0 0 8px;padding-left:18px}.vs li{margin:0 0 3px}

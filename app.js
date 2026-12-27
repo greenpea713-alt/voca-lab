@@ -155,7 +155,7 @@ function detailHTML(i) {
   const c = D.cards[i], row = (l, v) => v ? `<p><strong>${l}</strong> ${esc(v)}</p>` : '';
   const ex = (e, k) => e ? `<p>${esc(e)}${k ? `<br><span class="muted">${esc(k)}</span>` : ''}</p>` : '';
   return `<div class="detail why-body"><p><strong>${esc(c.w)}</strong> <span class="muted">${esc(c.pron || '')}${c.pos ? ' · ' + esc(c.pos) : ''}</span></p>
-${row('뜻', c.meaning + (c.gloss ? ` (${c.gloss})` : ''))}${row('어원', c.etym)}${row('뉘앙스', c.note)}
+${row('뜻', c.meaning + (c.gloss ? ` (${c.gloss})` : ''))}${row('어원', c.etym)}${row('뉘앙스', c.note)}${c.vs ? `<p><strong>뭐가 다른지</strong></p><ul class="vs">${c.vs.split(' · ').map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
 ${c.ex || c.ex2 ? '<p><strong>예문</strong></p>' : ''}${ex(c.ex, c.ko)}${ex(c.ex2, c.ko2)}
 ${row('자주 쓰는 표현', c.combo)}${row('동의어', (c.syn || []).join(', '))}${likeRow(i)}</div>`;
 }
