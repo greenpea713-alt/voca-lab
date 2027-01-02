@@ -1,6 +1,6 @@
 # YUMIN GRE Vocab Lab
 
-GRE Verbal 어휘 26주 + 소설 읽기 1주(1,861개) 학습용 웹앱. 서버 없이 HTML·CSS·JavaScript로만 동작하고, Vercel로 배포한다.
+GRE Verbal 어휘 26주 + 소설 읽기 3주(1,982개) 학습용 웹앱. 서버 없이 HTML·CSS·JavaScript로만 동작하고, Vercel로 배포한다.
 
 ## 주요 기능
 - **단어 카드**: 주차별 / 오답만 / 아직 외우지 않은 단어, 무작위 섞기, 발음 듣기, 뜻·예문·표현·어원
@@ -25,7 +25,7 @@ match /vocab/{uid} {
 | `index.html` | 화면 뼈대 |
 | `style.css` | 디자인 |
 | `app.js` | 기능 (카드·시험·기록·백업) |
-| `words.json` | 단어 데이터 (1,861개, 27주 분류) |
+| `words.json` | 단어 데이터 (1,982개, 29주 분류) |
 
 ## 실행 방법
 - 웹: Vercel 배포 주소로 접속
